@@ -1,0 +1,483 @@
+\section{Two clique exclusive sides}\label{sec:clique-sides}
+
+We may now assume that both \(A,B\) are cliques. We no
+longer use the sets \(A_0,A_r,U\) or the gate set \(K_g\)
+of Section~\ref{sec:nonclique-side}.
+Recall from Section~\ref{sec:edge-support} that \(P_D\)
+is the union of the residual supports of the attachments in \(D\).
+We first establish containment and disjointness properties
+of the attachment supports, including the absorption of closed
+residual neighbourhoods of oriented common supports
+(Lemma~\ref{lem:absorption}). These will allow us to construct
+a new protecting edge and to identify which vertices of
+\(M\) retain their original neighbourhoods.
+
+\begin{lemma}[Contact with a clean connector]\label{lem:clean-left-contact}
+If \(d\in A\) sees \(c\in C\), then \(d\) contacts the interior
+of every exclusive connector \(P=(a,\ldots,b)\) clean
+relative to \(c\).
+\end{lemma}
+\begin{proof}
+Since \(d\) sees \(c\) and \(a\) misses \(c\), \(d\ne a\)
+and \(da\) is an edge of the clique \(A\). If \(d\) missed
+the interior of \(P\), closing \(P\) through \(b,y,c,d,a\)
+would give an induced even hole: cleanliness excludes
+contacts with \(c\), and the original protector incidences
+and the anticompleteness of \(A,B\) exclude the other chords.
+\end{proof}
+
+\begin{lemma}[Containment or disjointness]\label{lem:uniform-incidence}
+For an exclusive attachment \(d\in A\cup B\) and a
+common attachment \(c\in C\),
+\[
+ d\adj c\ \Longrightarrow\ S_c\subsetneq S_d,
+ \qquad
+ d\not\adj c\ \Longrightarrow\ S_c\cap S_d=\varnothing .
+\]
+\end{lemma}
+\begin{proof}
+Nonadjacency implies disjointness by the shared-protector square rule (Observation~\ref{obs:shared-protector}). Suppose \(d\in A\) sees \(c\). We choose an
+exclusive connector \(P=(a=p_0,\ldots,p_L=b)\) clean
+relative to \(c\).
+By Lemma~\ref{lem:clean-left-contact}, \(d\) contacts the
+interior of \(P\). The family of connectors from \(A\) to \(b\)
+through \(M\) satisfies Lemma~\ref{lem:prefix} by
+Lemma~\ref{lem:exclusive}, even for connectors not clean
+relative to \(c\). Thus the interior
+contacts are exactly a prefix ending at an odd index \(j\).
+
+If \(s\in S_c\) misses \(d\), it misses every member
+of this prefix, since an edge \(sp_k\) there would
+give a square \(d,p_k,s,c,d\).
+Its first contact index \(i\) on \(P\) is odd by
+Lemma~\ref{lem:common-intervals} and satisfies \(i>j\).
+Then
+\[
+ d,p_j,\ldots,p_i,s,c,d
+\]
+is an induced even hole. Hence \(S_c\subseteq S_d\).
+The containment is strict because \(d\) contacts the
+interior of \(P\), which avoids \(S_c\).
+The case \(d\in B\) reverses the connector.
+\end{proof}
+
+\begin{lemma}[No covering pair]\label{lem:no-covering-pair}
+There is no pair \(d\in A,e\in B\) with \(S_d\cup S_e=M\).
+\end{lemma}
+\begin{proof}
+Suppose there is such a pair. We put
+\[
+ X=S_d\setminus S_e,\quad Y=S_e\setminus S_d,\quad
+ W=S_d\cap S_e.
+\]
+Both \(X=M\setminus S_e\) and \(Y=M\setminus S_d\) are nonempty,
+since supports are proper.
+The set \(W\) is a clique by square exclusion through
+\(d,e\); the sets \(X,Y\) are anticomplete, since a cross-edge
+gives an odd exclusive connector.
+
+Every \(A\)-attachment contacting \(Y\) is complete to \(X\),
+by domination of its two-edge connector to \(e\).
+Symmetrically every \(B\)-attachment contacting \(X\)
+is complete to \(Y\). Both kinds of contact cannot
+occur: if \(z\in A\) sees \(v\in Y\) and \(w\in B\)
+sees \(u\in X\), then \(z,u,w,v,z\) is a square.
+By symmetry we may assume that \(B\) misses \(X\).
+
+We use Lemma~\ref{lem:deletion} to choose deletion witnesses
+\(m_d,m_e\) for \(d,e\), with claws having leaves
+\(d,r,s\) and \(e,u,v\), respectively.
+Every other \(A\)-neighbour of \(m_d\) sees \(d\)
+because \(A\) is a clique, and every \(C\)-neighbour of \(m_d\) sees \(d\) by the
+shared-protector square rule (Observation~\ref{obs:shared-protector}). Neither \(r\) nor \(s\)
+belongs to \(X\cup W=S_d\), since all vertices of that
+set see \(d\). Thus \(r,s\in Y\cup B\).
+At least one belongs to \(Y\), since \(B\) is a clique,
+so \(m_d\in W\) by the anticompleteness of \(X,Y\).
+Symmetrically \(u,v\in X\cup A\), at least one (say \(u\))
+belongs to \(X\), and \(m_e\in W\).
+
+The independent leaf pairs \(\{r,s\}\), \(\{u,v\}\)
+are anticomplete. Indeed, \(X\) misses \(Y\cup B\).
+If \(v\in A\), it misses \(u\in X\), so cannot contact
+\(Y\) by the crossing completeness proved above, and
+it misses \(B\).
+Thus \(m_d\) misses both \(u,v\): adjacency to either
+would give a claw with \(r,s\) avoiding \(d\).
+Neither \(u\) nor \(v\) is \(d\): \(u\in X\subseteq M\)
+and \(v\) misses \(u\), whereas \(d\) sees \(u\).
+The claw just described would therefore avoid \(d\),
+contradicting the deletion-witness property of \(m_d\).
+As \(m_e\) sees \(u\), the witnesses are distinct;
+both belong to the clique \(W\), so they are adjacent.
+But \(m_e\) now has a claw with leaves \(m_d,u,v\),
+avoiding \(e\), contrary to its deletion-witness property.
+\end{proof}
+
+Figure~\ref{fig:no-covering-pair} shows the final claw.
+
+\begin{figure}[H]
+\centering
+\proofdiagram{no-covering-pair}
+\caption{The final contradiction in Lemma~\ref{lem:no-covering-pair}. The witnesses \(m_d,m_e\) lie in the clique \(W\); the independent leaf pairs \(\{r,s\}\), \(\{u,v\}\) are anticomplete. Since \(m_d\) misses \(u,v\) by the deletion-witness property, the highlighted claw at \(m_e\) avoids \(e\). Only selected incidences are drawn.}
+\label{fig:no-covering-pair}
+\end{figure}
+
+
+The next conclusion is the restriction to our clique-side
+case of claim~(3) in the proof of Theorem~5.1
+of~\cite{abchrs2008}. Here we obtain it from support
+containment and deletion witnesses instead of the
+major-vertex argument.
+
+\begin{corollary}[One-sided common attachments]\label{cor:one-sided}
+No common attachment contacts both exclusive sides.
+\end{corollary}
+\begin{proof}
+Otherwise we take \(c\in C\) seeing \(d\in A,e\in B\).
+We delete \(c\) and protect \(xy\). The inductive witness
+\(f\in M\) must belong to \(S_c\), so sees \(d,e\)
+by Lemma~\ref{lem:uniform-incidence}.
+By Lemma~\ref{lem:no-covering-pair} there is
+\(r\in M\setminus(S_d\cup S_e)\). Domination by
+\(d,f,e\) forces \(rf\) to be an edge.
+The claw at \(f\) with leaves \(d,e,r\) survives
+deletion of \(c\), a contradiction.
+\end{proof}
+
+We partition \(C\) into \(C_A,C_B,C_0\), according to whether
+a common attachment contacts \(A\) only, \(B\) only, or
+neither. We call the members of \(C_A\cup C_B\)
+\emph{oriented} and those of \(C_0\) \emph{unoriented}.
+By Lemma~\ref{lem:uniform-incidence}, the supports of
+\(C_A\) lie in \(P_A\) and are disjoint from \(P_B\);
+symmetrically for \(C_B\). The supports of \(C_0\)
+are disjoint from \(P_A\cup P_B\).
+
+\begin{lemma}[Support absorption]\label{lem:absorption}
+If \(d\in A\) sees \(c\in C\), then
+\[
+ N_{G[M]}[S_c]\subseteq S_d.
+\]
+If also \(z\in A\) misses \(c\), then \(S_z\subsetneq S_d\).
+The symmetric assertions hold with \(A,B\) exchanged.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:uniform-incidence}, \(S_c\subseteq S_d\).
+Suppose \(s\in S_c\) has a neighbour in a component
+\(D\) of \(G[M\setminus S_d]\).
+By Lemma~\ref{lem:component-contacts}, we choose \(b\in B\)
+contacting \(D\). By Corollary~\ref{cor:one-sided},
+\(b\) misses \(c\), and hence \(s\) by
+Observation~\ref{obs:shared-protector}.
+A shortest \(s\)--\(b\) connector through \(D\), prefixed
+by \(d\), is an even exclusive connector. Replacing
+\(d\) by \(c\) and closing through \(y\) gives an induced
+even hole: \(c\) sees \(s\) but misses \(D,b\).
+This proves the first assertion.
+
+If \(z\in A\) misses \(c\) and \(S_z\not\subseteq S_d\),
+we choose a component \(D\) of \(G[M\setminus S_d]\)
+meeting \(S_z\), and an attachment \(b\in B\) contacting
+\(D\). An exclusive connector from \(z\) to \(b\)
+through \(D\) is clean relative to \(c\) but its
+interior misses \(d\), contradicting Lemma~\ref{lem:clean-left-contact}.
+The inclusion is strict since \(S_c\ne\varnothing\)
+and \(S_z\) is disjoint from \(S_c\).
+\end{proof}
+
+The first assertion is stronger than the containment
+\(S_c\subseteq S_d\) of Lemma~\ref{lem:uniform-incidence}:
+\(d\) absorbs the whole closed residual neighbourhood of \(S_c\).
+This is what excludes oriented ends in
+Lemma~\ref{lem:common-clique}: an exclusive attachment seeing
+an end \(c\) of a connector \(c,r_1,r_2,\ldots\) through \(M\)
+must see both \(r_1\in S_c\) and its neighbour \(r_2\).
+
+Consequently every inclusion-maximal \(A\)-support contains
+all of \(P_{C_A}\): for each \(c\in C_A\), choose
+\(d\in A\) seeing \(c\); a maximal support cannot belong
+to an attachment missing \(c\).
+The analogous statement holds for \(B\).
+
+\subsection{The common attachments form a clique}
+
+We call a vertex in \(M\) \emph{neutral} if it misses
+both \(A,B\). We write \(G_0=G[A\cup M\cup B]\).
+
+\begin{lemma}[Missed regions]\label{lem:neutral-region}
+A connected set of vertices of \(G_0\) missed by a neutral
+residual vertex cannot meet both \(A,B\).
+In particular a connected residual set missed by a
+neutral residual vertex cannot contact both sides.
+\end{lemma}
+\begin{proof}
+A connected set meeting both sides contains an induced
+exclusive connector: we choose a shortest path between
+the two sides within the set. This connector cannot
+miss any vertex of \(M\), by Lemma~\ref{lem:exclusive}.
+For the second assertion, we adjoin an attachment from each
+side contacting the residual set; the enlarged connected
+set is still missed by the neutral vertex.
+\end{proof}
+
+The original proof classifies connectors between nonadjacent
+common attachments (claim~(15) of Theorem~5.1
+of~\cite{abchrs2008}). Here we use a shortest such connector,
+compare its closures through the two protecting vertices,
+and bound its length with the even-bridge lemma.
+
+\begin{lemma}[Common-attachment clique]\label{lem:common-clique}
+The set \(C\) is a clique.
+\end{lemma}
+\begin{proof}
+Suppose \(c,e\in C\) are distinct and nonadjacent.
+Their supports are disjoint by square exclusion.
+By effectiveness and connectivity of \(M\), there is a
+\(c\)--\(e\) connector through \(M\); choose a shortest one
+\[
+ R=(c=r_0,r_1,\ldots,r_{L-1},r_L=e).
+\]
+Closing \(R\) through either \(x\) or \(y\) gives an induced
+hole, so \(L\) is odd and at least three.
+
+The proof has four stages: orientation, domination,
+length three, and localization.
+
+\emph{Stage 1: the ends are unoriented.}
+An attachment \(a\in A\) has at most two neighbours on
+\(R\): otherwise its neighbour counts on the two holes
+would both be at least three and differ by one, although
+both must be odd by Observation~\ref{obs:rim-parity}.
+If \(a\) saw \(c\), support absorption
+(Lemma~\ref{lem:absorption}) would force \(a\) to see both
+\(r_1\) and \(r_2\), giving three neighbours \(c,r_1,r_2\)
+on \(R\), a contradiction.
+Reversing \(R\) or exchanging the protectors gives the
+other cases. Thus \(c,e\in C_0\). This argument applies
+to every nonadjacent pair in \(C\), even without choosing
+a shortest connector: any such connector has odd length
+at least three, by the same closures through \(x,y\).
+In particular \(s=r_1\) and \(t=r_{L-1}\) are neutral,
+by Lemma~\ref{lem:uniform-incidence}.
+
+\emph{Stage 2: the connector dominates \(M\).}
+Otherwise take a component \(D\) of \(G[M\setminus N_G[V(R)]]\).
+By Lemma~\ref{lem:neutral-region}, applied to \(s\), it
+misses one exclusive side, say \(B\).
+The hole on \(V(R)\cup\{x\}\) misses \(D\);
+every residual boundary vertex belongs to or contacts \(R\),
+and every attachment on the boundary sees \(x\).
+The restriction retaining the hole and \(N_G[D]\) omits \(y\).
+Lemma~\ref{lem:local} gives a contradiction.
+
+\emph{Stage 3: the connector has length three.}
+We show that every \(v\in S_e\) has a neighbour in \(S_c\).
+In fact, this argument needs only \(c\) to be unoriented,
+and does not use cliqueness of the exclusive sides.
+Fix \(v\in S_e\) and suppose it misses all of \(S_c\).
+For any \(u\in S_c\), the path
+\[
+ u,c,x,e,v
+\]
+is then an induced even bridge of length four with distinct
+endpoints: the supports of \(c,e\) are disjoint, \(u,v\) are
+nonadjacent, and \(x\) misses \(M\).
+We choose an exclusive connector \(P=(p_0,\ldots,p_N)\) clean
+relative to \(e\), which exists by
+Lemma~\ref{lem:component-contacts} as \(S_e\ne M\).
+By Lemma~\ref{lem:common-intervals}, \(I_P(v)\) is an interval
+in \([1,N-1]\) with odd extreme indices. The interior vertices
+of \(P\) miss \(x\), as they lie in \(M\), and miss \(e\), by
+cleanliness.
+
+If \(P\) misses \(c\), it is also clean relative to \(c\).
+Then \(I_P(u)\) has odd extreme indices for every \(u\in S_c\),
+and Lemma~\ref{lem:even-bridge} on \([1,N-1]\)
+requires disjoint intervals with inner extremes of
+opposite parity, a contradiction.
+
+Otherwise let \(i\le j\) be the first and last contact indices
+of \(c\) on \(P\); both are interior, since \(c\) is unoriented.
+The path \(p_0,\ldots,p_i,c\) is an induced connector through
+\(M\) between nonadjacent attachments sharing \(x\), so its
+length \(i+1\) is odd by Observation~\ref{obs:shared-parity}.
+Symmetrically, the connector \(c,p_j,\ldots,p_N\) has ends
+sharing \(y\), so \(N-j+1\) is odd and \(j\) is even, as \(N\) is.
+Since \(S_c\) is a clique and \(P\) is induced, \(j\le i+1\);
+hence \(i=j\), and \(u=p_i\) is the only contact of \(c\) on \(P\).
+As \(v\) misses \(u\) and lies outside \(P\), the interval
+\(I_P(v)\) avoids \(i\), so it lies in \([1,i-1]\) or in
+\([i+1,N-1]\). On that range \(c\) has no contacts, and
+the closed contact set of \(u=p_i\) is the singleton
+\(\{i-1\}\) or \(\{i+1\}\), of odd index.
+Lemma~\ref{lem:even-bridge}, which allows a bridge endpoint
+on \(P\), requires opposite inner-extreme parities on
+this range, a contradiction.
+Thus every \(v\in S_e\) has a neighbour \(u\in S_c\).
+Since both supports are nonempty and disjoint, we obtain
+an induced connector \(c,u,v,e\) of length three.
+By the shortest choice of \(R\), we conclude \(L=3\).
+
+\emph{Stage 4: local protection at one support edge.}
+We now have \(R=(c,s,t,e)\).
+The pair \(\{s,t\}\) dominates \(M\): any residual vertex
+missing this pair also misses \(c,e\) by common-support
+cliqueness, so would miss \(R\).
+Every \(k\in P_A\cup P_B\) sees both \(s,t\).
+For instance, if \(k\in S_a\) with \(a\in A\),
+then \(k\) misses \(c,e\) by uniform incidence.
+If \(k\) sees \(s\) but misses \(t\), then
+\(k,s,t,e,x,a,k\) is an induced six-hole.
+The symmetric cases reverse the pair or exchange
+the protectors; domination excludes missing both.
+
+By Lemma~\ref{lem:no-universal}, take a component \(D\)
+of \(G[M\setminus N_G[s]]\). Its vertices are neutral.
+Every \(v\in D\) contacts \(P_A\cup P_B\):
+otherwise choose \(a\in A,b\in B,p\in S_a,q\in S_b\).
+The connected set traced by \(a,p,s,q,b\) is missed by
+\(v\) and contains an exclusive connector, contrary to
+Lemma~\ref{lem:exclusive}.
+
+Suppose \(h\in C\) sees \(v\in D\). Then \(h\ne c\)
+by common-support cliqueness. If \(h\) misses \(c\),
+the two-closure argument shows that \(c,h\) are unoriented.
+Choose a neighbour \(k\) of \(v\) in \(P_A\cup P_B\),
+say in \(P_A\) after exchanging the protectors if needed.
+Then
+\[
+ s,c,x,h,v,k,s
+\]
+is an induced six-hole: the supports of \(c,h\) are
+disjoint and neutral, \(s\) misses \(v\), and
+\(x\) misses the three residual vertices.
+Thus every common attachment on the boundary of \(D\)
+sees \(c\).
+
+The edge \(cs\) misses \(D\). Every residual boundary
+vertex sees \(s\), every common attachment on the
+boundary sees \(c\), and neutrality excludes exclusive
+attachments from the boundary. The restriction retaining
+\(N_G[D]\cup\{c,s\}\) omits \(x\).
+Lemma~\ref{lem:local} gives a bisimplicial vertex in \(D\),
+a contradiction.
+\end{proof}
+
+Figure~\ref{fig:common-clique-bridge} illustrates Stage~3.
+
+\begin{figure}[H]
+\centering
+\proofdiagram{common-clique-bridge}
+\caption{Stage~3 of the proof of Lemma~\ref{lem:common-clique}, when the clean connector \(P\) contacts \(c\). The unique contact \(u=p_i\) of \(c\) has even index, here \(i=6\). If \(v\in S_e\) missed \(u\), its odd-ended interval would lie on one side of \(i\), here within \([1,5]\). On that range the closed contact set of \(u\) is the odd singleton \(\{i-1\}\), \(c\) has no contacts, \(x\) misses \(M\) and \(e\) misses \(P\). The even bridge \(u,c,x,e,v\) of length four has disjoint contact intervals with odd inner extremes (here \(3,5\)), contrary to Lemma~\ref{lem:even-bridge}. Only selected edges are drawn.}
+\label{fig:common-clique-bridge}
+\end{figure}
+
+
+\subsection{An unoriented common attachment}
+
+The next argument uses only the support geometry established
+before the common-clique proof, not the conclusion of
+Lemma~\ref{lem:common-clique}.
+
+\begin{lemma}[Existence of an unoriented common attachment]
+\label{lem:neutral-existence}
+The set \(C_0\) is nonempty.
+\end{lemma}
+\begin{proof}
+Suppose \(C_0=\varnothing\).
+We delete \(x,y,C\) and complete \(A\)--\(B\), obtaining \(J\).
+This graph is even-hole-free by Lemma~\ref{lem:join}
+with \(T=A,S=\varnothing,Z=B,R=M\): only the first
+row of that lemma is nonvacuous, and it is precisely
+the even parity of exclusive connectors.
+
+We first choose \(d\in A,e\in B\) whose supports cover
+\(P_A\cap P_B\). If this intersection is empty, any pair
+suffices, since both sides are nonempty.
+Otherwise choose \(f\in P_A\cap P_B\) minimizing
+\(|N_G(f)\cap A|\), and choose neighbours \(d\in A,e\in B\)
+of \(f\). Suppose \(m\in P_A\cap P_B\) misses both \(d,e\).
+The vertex \(m\) differs from \(f\), which sees both.
+By Lemma~\ref{lem:exclusive}, the induced connector \(d,f,e\)
+dominates \(M\), so \(m\) sees \(f\).
+If \(z\in N_G(m)\cap A\) misses \(f\), then \(z\ne d\),
+and the clique edge \(zd\) gives the square
+\(f,m,z,d,f\), whose two diagonals are absent.
+Therefore \(N_G(m)\cap A\subseteq N_G(f)\cap A\).
+The inclusion is strict because \(d\) sees \(f\) but
+misses \(m\), contrary to minimality.
+Thus the chosen pair covers \(P_A\cap P_B\).
+The same neighbourhood comparison is used for consecutive
+clique bags of a buoy in~\cite[Observation~3.6]{cch2018}.
+
+We enlarge the two supports to
+inclusion-maximal supports on their respective sides;
+coverage persists. By Lemma~\ref{lem:absorption},
+the maximal supports also contain the supports of
+all oriented common attachments. Thus
+\[
+ P_A\cap P_B\subseteq S_d\cup S_e,\qquad
+ P_{C_A\cup C_B}\subseteq S_d\cup S_e .
+\]
+We apply Lemma~\ref{lem:safe-join} with retained graph
+\(G_0\), new protecting edge \(de\), \(R=M\), and join
+classes \(A,B\) (the remaining clique class is empty).
+The retained vertex set is the disjoint union \(M\cup A\cup B\),
+with \(d\in A,e\in B\); it is proper since \(x,y\) are omitted.
+The first check is that the eligible region
+\(M\setminus(S_d\cup S_e)\) is nonempty by Lemma~\ref{lem:no-covering-pair}.
+For the second check, its vertices miss \(x,y\) by
+the definition of \(M\). Since \(C_0=\varnothing\),
+every common attachment is oriented; the second inclusion
+above shows that every eligible vertex also misses \(C\).
+Hence all their original neighbours belong to \(G_0\).
+For the third check, every eligible vertex misses \(d,e\),
+so the first inclusion above puts it outside \(P_A\cap P_B\).
+It therefore misses at least one join class.
+The safe join reduction gives a bisimplicial vertex
+of \(G\) in \(M\), a contradiction.
+\end{proof}
+
+\subsection{A covering lemma for the final separator}
+
+A related covering argument using maximal neighbourhoods
+and square exclusion occurs in claim~(21) of Theorem~5.1
+in~\cite{abchrs2008}. Here we obtain a single covering
+vertex by proving nestedness of the relevant contact sets.
+
+\begin{lemma}[Clique-contact covering]\label{lem:clique-cover}
+Let \(G\) be a finite graph with no induced four- or
+six-hole. Let \(K,C\) be disjoint anticomplete cliques,
+with \(K\ne\varnothing\), and let \(F\) be disjoint
+from \(K\cup C\).
+Suppose every member of \(F\) contacts both \(K\)
+and \(C\), and \(N(c)\cap F\) is a clique for every
+\(c\in C\). Then some vertex of \(K\) is complete
+to \(F\).
+\end{lemma}
+\begin{proof}
+First we show that the nonempty contact sets
+\(N(u)\cap K\), \(u\in F\), form a chain under inclusion.
+Otherwise choose \(u,v\in F\) with incomparable
+contact sets, and private neighbours \(k,l\in K\)
+of \(u,v\), respectively.
+If \(uv\) were an edge, \(u,k,l,v,u\) would be a square.
+Choose neighbours \(c,d\in C\) of \(u,v\), respectively.
+They miss \(K\) by anticompleteness, and since their
+neighbourhoods in \(F\) are cliques,
+\(c\ne d\), \(c\) misses \(v\), and \(d\) misses \(u\).
+Since \(C\) is a clique, \(cd\) is an edge. But
+\[
+ u,k,l,v,d,c,u
+\]
+is an induced six-hole. Thus the contact sets on \(K\)
+are nested.
+
+The remaining step is purely set-theoretic: a finite
+nonempty chain of nonempty sets has a least member
+under inclusion. Take a vertex of a contact set of
+minimum cardinality; it belongs to every contact set,
+so is complete to \(F\). If \(F=\varnothing\), any
+vertex of \(K\) suffices.
+\end{proof}

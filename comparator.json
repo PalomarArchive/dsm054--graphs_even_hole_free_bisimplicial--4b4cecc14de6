@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EvenHoleFreeGraphs.hole_protection_induction",
+    "EvenHoleFreeGraphs.hole_protection",
+    "EvenHoleFreeGraphs.clique_protection",
+    "EvenHoleFreeGraphs.simultaneous_protection",
+    "EvenHoleFreeGraphs.exists_bisimplicial"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

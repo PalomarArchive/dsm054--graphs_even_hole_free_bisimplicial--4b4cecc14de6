@@ -1,0 +1,221 @@
+\section{Completion of the hole exterior}\label{sec:hole-completion}
+
+\begin{lemma}[Hat--leaf-attachment domination]\label{lem:hat-leaf}
+Every connector from a hat to a leaf attachment through \(M\)
+dominates \(M\).
+\end{lemma}
+\begin{proof}
+Let the endpoints be \(y\in Y\) and \(x\in X\).
+We orient the rim \(h_0,h_1,\ldots,h_{n-1}\) so that
+\(h_0h_1\) is the hat edge and the base \(h_j\) of
+\(x\) is the last leaf-attachment base encountered from \(h_1\)
+towards \(h_0\). Indeed, by Lemma~\ref{lem:bases}(2)--(3),
+there are at most two such bases, both on the interior of the rim
+path complementary to the hat edge. If there are two, they are
+adjacent, and we start from the end of that path for which the
+other base precedes \(h_j\). With only one base either orientation
+works. We close the connector
+through \(y,h_1,\ldots,h_j,x\). This is an induced hole,
+including when the connector is a single edge.
+It dominates every attachment: hats see \(h_1\), leaf attachments
+see their respective bases, and every member of \(K\) sees \(h_j\).
+If some member of \(M\) misses the connector, it misses
+this hole, which omits \(h_0\), contrary to
+Lemma~\ref{lem:replacement}.
+\end{proof}
+
+\subsection{Rim closures and parity classes}\label{sec:rim-parity}
+
+The even and odd types introduced before claim~(12) in the
+proof of Theorem~3.1 of~\cite{abchrs2008} motivate our
+classification by rim-route parity. We make the avoidance of
+leaf-attachment bases explicit so that the routes can be used
+with the additional interior vertices in the parity tests below.
+
+The path around the rim complementary to the hat edge
+has even length. A leaf-attachment base on that path is at distances
+of the same parity from its two endpoints. Let \(X_0\)
+and \(X_1\) consist of the leaf attachments with even and odd
+distance, respectively. Each class has at most one base,
+written \(h_0^*,h_1^*\) when present: there are at most
+two bases by Lemma~\ref{lem:bases}(2), and if there are two,
+they are adjacent and have opposite distance parities. The two rim routes from any hat to a leaf attachment
+in \(X_i\) have parity \(i\), and at least one avoids
+the base of the other leaf-attachment class.
+
+We define \(K^+\) (respectively \(K^-\)) to be the
+set of large attachments \(k\) for which, from every hat,
+there exists an even (respectively odd) rim route to \(k\)
+avoiding all leaf-attachment bases. Equivalently, it
+suffices to have such a route from one hat, since all hats
+have the same two rim neighbours. We show that these
+two sets partition \(K\).
+
+If \(k\) sees a hat-base endpoint, the two-edge route
+through that endpoint is even and avoids all leaf-attachment
+bases by Lemma~\ref{lem:bases}(3). Otherwise, the first
+rim contacts of \(k\) encountered from opposite ends of the
+hat edge delimit a sector containing that edge. This \emph{sector}
+is an odd cyclic gap between consecutive contacts of \(k\),
+by Observation~\ref{obs:rim-parity}. If the distances
+from the hat-base endpoints to those contacts are \(d_0,d_1\),
+the sector has length \(d_0+1+d_1\); hence \(d_0,d_1\)
+have the same parity. The two rim routes from a hat to \(k\)
+have lengths \(d_0+2,d_1+2\) and therefore the same parity.
+
+Every leaf-attachment base is a rim neighbour of \(k\)
+by Lemma~\ref{lem:bases}(1), so a leaf-attachment base can
+occur on either of these routes only as its final rim
+vertex, a sector border. With no leaf-attachment base,
+both routes avoid all such bases; with one base, at least
+one route does. With two bases, they cannot be the two
+sector borders: the sector contains the hat edge internally
+and the complementary arc contains a third contact of \(k\),
+so the borders are nonadjacent, whereas the two bases
+are adjacent. Again at least one route avoids both.
+Figure~\ref{fig:rim-routes} illustrates this last case.
+
+\input{figures/rim-routes}
+
+Thus every member of \(K\) lies in at least one of \(K^+,K^-\).
+It cannot lie in both: by effectiveness, there is a connector
+through \(M\) from a hat to this attachment, and its parity
+must be opposite to that of each certified rim route.
+If the connector is a single edge and the route has length
+two, their union is a triangle and the same parity conclusion
+holds. Consequently the classes are disjoint.
+
+An odd rim closure forces its endpoints to be nonadjacent,
+since adding their edge gives an even hole. In particular \(K^-\) misses \(Y\), and \(X_1\)
+misses \(Y\cup X_0\). For the latter two leaf-attachment classes use
+the three-edge closure through the adjacent bases.
+
+We collect the original connector parities in a single
+lemma for use in both the completion and the pivot argument.
+
+\begin{lemma}[Original connector parities]\label{lem:rim-parity-table}
+For an induced path in the original graph \(G\) with
+the endpoints and interior specified below, its length
+has the indicated parity. The index of a large attachment is
+\(0\) for \(K^+\) and \(1\) for \(K^-\), and
+\(i\in\{0,1\}\). In rows (R1)--(R3) the endpoints are
+distinct and nonadjacent; in rows (R4) and (R5)
+the path has positive length. Its length parity is
+the residue modulo two.
+\[
+\begin{array}{llll}
+&\textup{endpoints}&\textup{interior contained in}&
+ \textup{length parity}\\
+\textup{(R1)}&Y,Y&M\cup X_0\cup X_1&1\\
+\textup{(R2)}&Y,\ K\textup{ of index }i&M\cup X_0\cup X_1&1-i\\
+\textup{(R3)}&Y,X_i&M\cup X_{1-i}&1-i\\
+\textup{(R4)}&X_i,X_i\textup{ or }X_i,K&M\cup Y\cup X_{1-i}&1\\
+\textup{(R5)}&X_0,X_1&M&0
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Each row uses a rim route whose length has parity opposite
+to the required path parity. The route has no contacts
+with the path interior: residual vertices miss the rim,
+and in (R1) the common hat-base endpoint and in (R2)
+the certified route avoid all leaf-attachment bases.
+In (R3) the route avoids the opposite-class base.
+In (R4) the common base of class \(X_i\) is seen by
+both endpoints (using Lemma~\ref{lem:bases}(1) for a
+large endpoint). Interior hats miss this base by
+Lemma~\ref{lem:bases}(3), and opposite-class leaves
+have a different base. In (R5) the two bases are
+adjacent, giving the three-edge route, and the interior
+lies in \(M\).
+Thus adjoining the rim route gives an induced hole,
+except that a single-edge path in (R4) closes through
+the common contact into a triangle. In that case the
+length is already odd. In (R5) the endpoints are
+nonadjacent by the odd-closure observation above.
+Even-hole exclusion now gives all five parities.
+\end{proof}
+
+\subsection{The completed graph}
+
+The final reduction of Theorem~3.1 in~\cite{abchrs2008}
+already uses a join between hats and a class selected by rim
+parity. Here we complete the exterior uniformly and replace the
+whole rim by adjacent markers, rather than retaining rim vertices.
+
+We delete \(H\), complete \(Y\)--\(K^-\), and introduce
+adjacent markers \(p,q\), anticomplete to \(M\), with
+old-neighbour sets
+\[
+ N(p)\setminus\{q\}=Y\cup X_0\cup K,\qquad
+ N(q)\setminus\{p\}=X_1\cup K.
+\]
+We call the exterior after the join \(J_0\), and the graph
+after adding the markers \(J\), as shown in Figure~\ref{fig:completion}.
+
+\input{figures/completion}
+
+\begin{lemma}[Even-hole-free completion]\label{lem:completed-hole}
+The graph \(J\) is even-hole-free.
+\end{lemma}
+\begin{proof}
+We first use Lemma~\ref{lem:join} on \(G-H\), with
+\[
+ T=K^-,\quad S=K^+,\quad Z=Y,\quad R=M\cup X_0\cup X_1.
+\]
+The required even paths from \(K^-\) to \(Y\)
+and odd paths from nonadjacent \(K^+\)--\(Y\) endpoints
+are given by row (R2) of Lemma~\ref{lem:rim-parity-table};
+the odd paths between nonadjacent hats are given by (R1).
+Thus \(J_0\) is even-hole-free.
+
+We now apply Lemma~\ref{lem:markers} with classes
+\(\mathcal P=Y\cup X_0,\ \mathcal Q=X_1,\ \mathcal C=K,\ \mathcal R=M\).
+We check the three parity conditions in turn.
+
+For paths between nonadjacent neighbours of \(p\), the interior lies in \(M\cup X_1\).
+Every such path uses only original edges: a completed
+edge cannot involve an interior vertex, nor can it join
+the nonadjacent endpoints. The possible endpoint pairs
+and their even original closures are:
+\[
+\begin{array}{ll}
+Y,Y&\text{common hat-base endpoint (R1)}\\
+X_0,X_0\text{ or }X_0,K&h_0^*\quad\text{(R4)}\\
+Y,X_0&\text{even rim route avoiding }h_1^*\quad\text{(R3)}\\
+Y,K^+&\text{even rim route avoiding all leaf bases (R2).}
+\end{array}
+\]
+Each row of Lemma~\ref{lem:rim-parity-table} applies
+with the permitted interior.
+Two members of \(K\) are adjacent, as are a hat
+and a member of \(K^-\) in \(J_0\).
+All such paths are therefore odd.
+
+For paths between nonadjacent neighbours of \(q\), the interior lies in \(M\cup Y\cup X_0\).
+At least one endpoint belongs to \(X_1\), since \(K\)
+is a clique. If no completed edge occurs, we use the
+two-edge closure through \(h_1^*\) in row (R4),
+giving odd path length. If a completed edge
+occurs, we orient the path so its large endpoint comes
+first. It must begin with an edge \(ky\) where
+\(k\in K^-,y\in Y\); no other hat can occur since it
+would see \(k\) in \(J_0\). The suffix from \(y\) to
+the \(X_1\) endpoint is an original induced path between
+nonadjacent endpoints (as \(X_1\) misses \(Y\))
+with interior in \(M\cup X_0\). By row (R3)
+it has even length. The
+initial edge \(ky\) makes the entire path odd.
+
+For paths between the exclusive marker-neighbour classes,
+the paths are original with interior in \(M\). Their endpoints are a hat and an \(X_1\)-attachment,
+or leaf attachments of opposite classes. These endpoints are nonadjacent by the odd-closure
+observation, and rows (R3) and (R5) force even path
+length. All three tests hold.
+\end{proof}
+
+The graph \(J\) is strictly smaller than \(G\), since
+at least five rim vertices have been replaced by two
+markers. The antineighbourhood of \(pq\) is exactly
+\(M\). Let \(F\) consist of the vertices of \(M\)
+bisimplicial in \(J\); induction gives \(F\ne\varnothing\).

@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Verification status is in status: below. Main has separately licensed paper/ material.
+version: "v0.4"
+project:
+  name: "Even-hole-free graphs always had bisimplicial vertices"
+  description: >-
+    Both assertions of Theorem 1.2 of Addario-Berry, Chudnovsky, Havet,
+    Reed and Seymour (2008) hold for finite simple even-hole-free graphs:
+    every non-dominating hole and every non-dominating clique of size
+    at most two has a bisimplicial vertex in its antineighbourhood,
+    bisimplicial in the original graph. The principal contribution is
+    the hole assertion whose original proof was defective. The clique
+    assertion is reproved for a self-contained simultaneous induction.
+    The proof uses domination, contact intervals, parity-preserving
+    reductions, explicit restoration and extremal descent.
+  authors: ["D.S. McNeil"]
+  responsible_maintainers: ["D.S. McNeil"]
+  # Licence of the Lean development and of the code-only snapshot.
+  # The manuscript in paper/ is separately CC-BY-4.0; see LICENSING.md.
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C75", "05C69"]
+sources:
+  - title: "Bisimplicial vertices in even-hole-free graphs"
+    authors: ["Louigi Addario-Berry", "Maria Chudnovsky", "Frédéric Havet", "Bruce Reed", "Paul Seymour"]
+    id: "https://doi.org/10.1016/j.jctb.2007.12.006"
+    type: paper
+    relationship: adapts
+    location: "JCTB 98 (2008), 1119–1164; Theorems 1.1, 1.2, 3.1 and 5.1"
+    note: "Statements, simultaneous induction and local techniques; defective restoration step replaced."
+  - title: "Corrigendum to Bisimplicial vertices in even-hole-free graphs"
+    authors: ["Louigi Addario-Berry", "Maria Chudnovsky", "Frédéric Havet", "Bruce Reed", "Paul Seymour"]
+    id: "https://doi.org/10.1016/j.jctb.2020.02.001"
+    type: paper
+    relationship: background
+    location: "JCTB 142 (2020), 374–375"
+  - title: "Even-hole-free graphs still have bisimplicial vertices"
+    authors: ["Maria Chudnovsky", "Paul Seymour"]
+    id: "https://doi.org/10.1016/j.jctb.2023.02.009"
+    type: paper
+    relationship: adapts
+    location: "JCTB 161 (2023), 331–381; Theorem 1.2"
+    note: "Local ideas adapted; neither the theorem nor decomposition proof is assumed."
+  - title: "Even-hole-free graphs always had bisimplicial vertices"
+    authors: ["D.S. McNeil"]
+    type: paper
+    relationship: formalizes
+    location: "Companion manuscript, separately licensed under CC-BY-4.0 and excluded from the code-only snapshot."
+status:
+  scope: >-
+    Original hole and clique induction steps, both unconditional
+    protection assertions, their conjunction and Reed's conjecture.
+    No additional graph-class restriction is intended; not every
+    result in either cited paper is formalized. Verification is revision-specific.
+  # Excludes deliberate Challenge placeholders. Recheck the submitted revision.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  verification_note: "Build, axiom/dependency audit and Comparator results not recorded here."
+  main_results:
+    - declaration: "EvenHoleFreeGraphs.hole_protection_induction"
+      file: "EvenHoleFreeGraphs/Main.lean"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "EvenHoleFreeGraphs.hole_protection"
+      file: "EvenHoleFreeGraphs/Main.lean"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "EvenHoleFreeGraphs.clique_protection"
+      file: "EvenHoleFreeGraphs/Main.lean"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "EvenHoleFreeGraphs.simultaneous_protection"
+      file: "EvenHoleFreeGraphs/Induction/Finish.lean"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "EvenHoleFreeGraphs.exists_bisimplicial"
+      file: "EvenHoleFreeGraphs/Induction/Finish.lean"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+automation:
+  methods:
+    - method: manual
+      tool_setup: "Author direction, editing, review and local build/repair."
+    - method: agent
+      models: ["GPT-6.2 Sol", "GPT-6.2 Astra"]
+      tool_setup: "Mathematical exploration, proof development, formalization and simplification."
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Sonnet 5.5", "Claude Haiku 5.5"]
+      tool_setup: "Formalization, exposition, revisions and verification."
+    - method: agent
+      models: ["Gemini 4 Neon"]
+      tool_setup: "Manuscript review."
+  spend_usd: "Not quantified."
+  notes: >-
+    Extensive AI assistance under human direction and review.
+    Model labels transcribed from the manuscript; author confirmation
+    not recorded. Exact elapsed effort and spending are not asserted.
+fidelity:
+  divergences: >-
+    Open-neighbourhood bisimpliciality is equivalent to the original
+    closed-neighbourhood convention. The manuscript and Lean follow the
+    same simultaneous proof architecture. Remaining differences are
+    presentational and are listed in paper/LEAN_DEVIATIONS.md: explicit
+    dihedral normalization for the pentagon argument, separate declarations
+    for rim-parity rows and gate conclusions, a disjunctive form for the two
+    orders of disjoint contact intervals, interface-level uniform incidence,
+    and explicit cardinality bounds and path indices. Lean defines
+    connectedness by closure under adjacency (CutConnected). An alternative
+    route to the hole assertion, drawn dashed in the introduction's roadmap
+    figure, is not formalized.
+review:
+  status: self-assessed
+  notes: >-
+    Author review and extensive AI-assisted mathematical, source and
+    manuscript review. Historical record: a manual statement audit at commit
+    3625d4b found no mismatch in eight custom definitions and five targets.
+    That audit predates the current checkout and does not verify it; recheck
+    the Challenge and Solution statements at the revision cited. The
+    independent Challenge specifies the principal targets. A Comparator run
+    for the revision cited is not recorded here. Independent human peer review
+    is not claimed. No source-author endorsement is asserted.
+alignment:
+  namespace: "EvenHoleFreeGraphs"
+  statements:
+    - source: "2008 Theorem 3.1; thm:hole-induction"
+      lean: "EvenHoleFreeGraphs.hole_protection_induction"
+      module: "EvenHoleFreeGraphs.Main"
+      status: proved
+    - source: "2008 Theorem 1.2(1); thm:main(1)"
+      lean: "EvenHoleFreeGraphs.hole_protection"
+      module: "EvenHoleFreeGraphs.Main"
+      status: proved
+    - source: "2008 Theorem 1.2(2); 2023 Theorem 1.2; thm:main(2)"
+      lean: "EvenHoleFreeGraphs.clique_protection"
+      module: "EvenHoleFreeGraphs.Main"
+      status: proved
+    - source: "2008 Theorem 1.2; thm:main"
+      lean: "EvenHoleFreeGraphs.simultaneous_protection"
+      module: "EvenHoleFreeGraphs.Induction.Finish"
+      status: proved
+    - source: "2008 Theorem 1.1; cor:reed"
+      lean: "EvenHoleFreeGraphs.exists_bisimplicial"
+      module: "EvenHoleFreeGraphs.Induction.Finish"
+      status: proved
+    - source: "2008 Theorem 5.1; thm:clique-induction"
+      lean: "EvenHoleFreeGraphs.simultaneous_step"
+      module: "EvenHoleFreeGraphs.Induction.Finish"
+      status: proved
+      note: "Second component supplies the inductive clique assertion."
+acknowledgements: "The mathematical ideas of the original authors, and the Lean and Mathlib communities."

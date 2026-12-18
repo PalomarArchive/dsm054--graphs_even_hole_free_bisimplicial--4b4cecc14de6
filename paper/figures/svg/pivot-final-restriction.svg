@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="512" viewBox="0 0 450 512" role="img">
+  <title>The final induced restriction retaining T and the closed neighbourhood of the edge pa.</title>
+  <style>
+svg { font-family: "STIX Two Text", "DejaVu Serif", serif; font-size: 16px; color: #243144; }
+text { fill: #243144; }
+.title { font-family: "DejaVu Sans", sans-serif; font-size: 17px; font-weight: 600; }
+.note { font-family: "DejaVu Sans", sans-serif; font-size: 13px; }
+.small { font-size: 13px; }
+.math { font-style: normal; }
+.m { font-family: "STIX Two Text", "DejaVu Serif", serif; font-weight: normal; }
+text.note > tspan.m { font-size: 14px; }
+text.title > tspan.m { font-size: 18px; font-weight: 600; }
+.panel { fill: white; stroke: #d2dbe5; stroke-width: 1.2; }
+.header { fill: #edf2f7; stroke: none; }
+.region { fill: #eaf2fa; stroke: #6589b1; stroke-width: 1.4; }
+.region-dark { fill: #c8dcef; stroke: #476f9f; stroke-width: 1.5; }
+.region-pale { fill: #f4f7fa; stroke: #8e9daf; stroke-width: 1.2; }
+.outline { fill: none; stroke: #8292a5; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.deleted { fill: #f4f4f4; stroke: #a0a6ad; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.edge { fill: none; stroke: #273344; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.focus { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.new { fill: none; stroke: #2369ad; stroke-width: 2.6; stroke-dasharray: 6 4; stroke-linecap: round; }
+.new-focus { fill: none; stroke-dasharray: 9 5; stroke-linecap: round; }
+.faint { fill: none; stroke: #a8b3c0; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.contact { fill: none; stroke: #647a94; stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; }
+.vertex { fill: white; stroke: #273344; stroke-width: 1.5; }
+.active { fill: #d0e3f6; stroke: #2369ad; stroke-width: 1.6; }
+.muted { fill: #e9edf1; stroke: #9da9b6; stroke-width: 1.3; }
+.bar1 { fill: #b2cee9; stroke: #6589b1; stroke-width: 1; }
+.bar2 { fill: #799fcb; stroke: #476f9f; stroke-width: 1; }
+.accent { fill: #2369ad; }
+.forced { fill: none; stroke: #2369ad; stroke-width: 2.6; stroke-dasharray: 11 3 2 3; stroke-linecap: butt; }
+.focus, .new-focus, .highlight { stroke: #2369ad; stroke-width: 4.2; }
+.nonedge { fill: none; stroke: #9aa5b1; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.cross { fill: none; stroke: #273344; stroke-width: 2; stroke-linecap: round; }
+.box { fill: #f4f7fa; stroke: #8e9daf; stroke-width: 1.2; }
+.box-key { fill: #eaf2fa; stroke: #476f9f; stroke-width: 1.5; }
+.box-alt { fill: white; stroke: #8292a5; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.flow { fill: none; stroke: #476f9f; stroke-width: 1.8; }
+.flow-alt { fill: none; stroke: #8292a5; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.arrowhead { fill: #476f9f; stroke: none; }
+.arrowhead-alt { fill: #8292a5; stroke: none; }
+.range { fill: #f1f5f9; stroke: #b6c3d1; stroke-width: 1; stroke-dasharray: 4 3; }
+.alt { fill: none; stroke: #b9cde3; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="450" height="512" fill="white"/>
+  <rect x="12" y="12" width="438" height="488" rx="8" class="panel"/>
+  <rect x="13" y="13" width="436" height="34" rx="7" class="header"/>
+  <text x="26" y="35" text-anchor="start" class="title" id="label-1" xml:space="preserve">The final induced restriction</text>
+  <rect x="29" y="70" width="403" height="342" rx="12" class="outline"/>
+  <text x="41" y="91" text-anchor="start" class="math" id="label-2" xml:space="preserve"><tspan font-style="italic">V</tspan><tspan font-style="normal">(</tspan><tspan font-style="italic">J</tspan><tspan font-style="normal">)</tspan></text>
+  <rect x="52" y="112" width="357" height="131" rx="9" class="region"/>
+  <text x="230" y="136" text-anchor="middle" class="math" id="label-3" xml:space="preserve"><tspan font-style="italic">N</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">J</tspan><tspan font-style="normal">[{</tspan><tspan font-style="italic">p</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">a</tspan><tspan font-style="normal">}]</tspan></text>
+  <line x1="160" y1="175" x2="300" y2="175" class="new-focus"/>
+  <circle cx="160" cy="175" r="6" class="vertex"/>
+  <text x="160" y="201" text-anchor="middle" class="math" id="label-4" xml:space="preserve"><tspan font-style="italic">p</tspan></text>
+  <circle cx="300" cy="175" r="6" class="vertex"/>
+  <text x="300" y="201" text-anchor="middle" class="math" id="label-5" xml:space="preserve"><tspan font-style="italic">a</tspan></text>
+  <line x1="300" y1="175" x2="365" y2="175" class="edge"/>
+  <circle cx="365" cy="175" r="6" class="vertex"/>
+  <text x="365" y="201" text-anchor="middle" class="math" id="label-12" xml:space="preserve"><tspan font-style="italic">f</tspan></text>
+  <text x="230" y="225" text-anchor="middle" class="note" id="label-6" xml:space="preserve">Other neighbours not drawn.</text>
+  <rect x="52" y="271" width="357" height="113" rx="9" class="region-dark"/>
+  <text x="230" y="298" text-anchor="middle" class="math" id="label-7" xml:space="preserve"><tspan font-style="italic">T</tspan></text>
+  <text x="230" y="328" text-anchor="middle" class="note" id="label-8" xml:space="preserve">All residual vertices of <tspan class="m"><tspan font-style="italic">C</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">f</tspan></tspan></text>
+  <text x="230" y="350" text-anchor="middle" class="note" id="label-9" xml:space="preserve">including <tspan class="m"><tspan font-style="italic">B</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">f</tspan></tspan> and <tspan class="m"><tspan font-style="italic">D</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">*</tspan></tspan></text>
+  <text x="230" y="435" text-anchor="middle" class="note" id="label-10" xml:space="preserve">Retain <tspan class="m"><tspan font-style="italic">T</tspan><tspan font-style="normal"> ∪ </tspan><tspan font-style="italic">N</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">J</tspan><tspan font-style="normal">[{</tspan><tspan font-style="italic">p</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">a</tspan><tspan font-style="normal">}]</tspan></tspan>; <tspan class="m"><tspan font-style="italic">a</tspan></tspan> sees <tspan class="m"><tspan font-style="italic">f</tspan></tspan> and covers <tspan class="m"><tspan font-style="italic">U</tspan></tspan>.</text>
+  <text x="230" y="455" text-anchor="middle" class="note" id="label-11" xml:space="preserve">The antineighbourhood in this restriction is <tspan class="m"><tspan font-style="italic">T</tspan></tspan>.</text>
+</svg>

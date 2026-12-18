@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img">
+  <title>Lemma 2.5: two closures of the external path differ in length by one.</title>
+  <style>
+svg { font-family: "STIX Two Text", "DejaVu Serif", serif; font-size: 16px; color: #243144; }
+text { fill: #243144; }
+.title { font-family: "DejaVu Sans", sans-serif; font-size: 17px; font-weight: 600; }
+.note { font-family: "DejaVu Sans", sans-serif; font-size: 13px; }
+.small { font-size: 13px; }
+.math { font-style: normal; }
+.m { font-family: "STIX Two Text", "DejaVu Serif", serif; font-weight: normal; }
+text.note > tspan.m { font-size: 14px; }
+text.title > tspan.m { font-size: 18px; font-weight: 600; }
+.panel { fill: white; stroke: #d2dbe5; stroke-width: 1.2; }
+.header { fill: #edf2f7; stroke: none; }
+.region { fill: #eaf2fa; stroke: #6589b1; stroke-width: 1.4; }
+.region-dark { fill: #c8dcef; stroke: #476f9f; stroke-width: 1.5; }
+.region-pale { fill: #f4f7fa; stroke: #8e9daf; stroke-width: 1.2; }
+.outline { fill: none; stroke: #8292a5; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.deleted { fill: #f4f4f4; stroke: #a0a6ad; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.edge { fill: none; stroke: #273344; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.focus { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.new { fill: none; stroke: #2369ad; stroke-width: 2.6; stroke-dasharray: 6 4; stroke-linecap: round; }
+.new-focus { fill: none; stroke-dasharray: 9 5; stroke-linecap: round; }
+.faint { fill: none; stroke: #a8b3c0; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.contact { fill: none; stroke: #647a94; stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; }
+.vertex { fill: white; stroke: #273344; stroke-width: 1.5; }
+.active { fill: #d0e3f6; stroke: #2369ad; stroke-width: 1.6; }
+.muted { fill: #e9edf1; stroke: #9da9b6; stroke-width: 1.3; }
+.bar1 { fill: #b2cee9; stroke: #6589b1; stroke-width: 1; }
+.bar2 { fill: #799fcb; stroke: #476f9f; stroke-width: 1; }
+.accent { fill: #2369ad; }
+.forced { fill: none; stroke: #2369ad; stroke-width: 2.6; stroke-dasharray: 11 3 2 3; stroke-linecap: butt; }
+.focus, .new-focus, .highlight { stroke: #2369ad; stroke-width: 4.2; }
+.nonedge { fill: none; stroke: #9aa5b1; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.cross { fill: none; stroke: #273344; stroke-width: 2; stroke-linecap: round; }
+.box { fill: #f4f7fa; stroke: #8e9daf; stroke-width: 1.2; }
+.box-key { fill: #eaf2fa; stroke: #476f9f; stroke-width: 1.5; }
+.box-alt { fill: white; stroke: #8292a5; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.flow { fill: none; stroke: #476f9f; stroke-width: 1.8; }
+.flow-alt { fill: none; stroke: #8292a5; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.arrowhead { fill: #476f9f; stroke: none; }
+.arrowhead-alt { fill: #8292a5; stroke: none; }
+.range { fill: #f1f5f9; stroke: #b6c3d1; stroke-width: 1; stroke-dasharray: 4 3; }
+.alt { fill: none; stroke: #b9cde3; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="900" height="350" fill="white"/>
+  <rect x="12" y="12" width="430" height="326" rx="8" class="panel"/>
+  <rect x="13" y="13" width="428" height="34" rx="7" class="header"/>
+  <text x="26" y="35" text-anchor="start" class="title" id="label-1" xml:space="preserve">(a) Closure through the rim edge <tspan class="m"><tspan font-style="italic">v</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">1</tspan><tspan font-style="italic">v</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">5</tspan></tspan></text>
+  <line x1="240.0" y1="190.0" x2="179.2" y2="106.3" class="edge"/>
+  <line x1="179.2" y1="106.3" x2="80.8" y2="138.3" class="edge"/>
+  <line x1="80.8" y1="138.3" x2="80.8" y2="241.7" class="edge"/>
+  <line x1="80.8" y1="241.7" x2="179.2" y2="273.7" class="edge"/>
+  <line x1="179.2" y1="273.7" x2="240.0" y2="190.0" class="focus"/>
+  <line x1="152" y1="190" x2="240.0" y2="190.0" class="edge"/>
+  <line x1="152" y1="190" x2="179.2" y2="106.3" class="edge"/>
+  <line x1="152" y1="190" x2="80.8" y2="138.3" class="edge"/>
+  <line x1="152" y1="190" x2="80.8" y2="241.7" class="edge"/>
+  <line x1="152" y1="190" x2="179.2" y2="273.7" class="edge"/>
+  <path d="M 312 92 Q 382 102, 372 190 Q 382 278, 312 288" class="contact"/>
+  <line x1="312" y1="92" x2="240.0" y2="190.0" class="focus"/>
+  <line x1="312" y1="92" x2="179.2" y2="106.3" class="edge"/>
+  <line x1="312" y1="288" x2="179.2" y2="273.7" class="focus"/>
+  <circle cx="152" cy="190" r="5" class="vertex"/>
+  <text x="144" y="214" text-anchor="middle" class="math" id="label-2" xml:space="preserve"><tspan font-style="italic">v</tspan></text>
+  <circle cx="240.0" cy="190.0" r="5" class="active"/>
+  <text x="258.0" y="206.0" text-anchor="middle" class="math" id="label-3" xml:space="preserve"><tspan font-style="italic">v</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">1</tspan></text>
+  <circle cx="179.2" cy="106.3" r="5" class="vertex"/>
+  <text x="173.2" y="94.3" text-anchor="middle" class="math" id="label-4" xml:space="preserve"><tspan font-style="italic">v</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">2</tspan></text>
+  <circle cx="80.8" cy="138.3" r="5" class="vertex"/>
+  <text x="60.8" y="136.3" text-anchor="middle" class="math" id="label-5" xml:space="preserve"><tspan font-style="italic">v</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">3</tspan></text>
+  <circle cx="80.8" cy="241.7" r="5" class="vertex"/>
+  <text x="60.8" y="257.7" text-anchor="middle" class="math" id="label-6" xml:space="preserve"><tspan font-style="italic">v</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">4</tspan></text>
+  <circle cx="179.2" cy="273.7" r="5" class="active"/>
+  <text x="173.2" y="299.7" text-anchor="middle" class="math" id="label-7" xml:space="preserve"><tspan font-style="italic">v</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">5</tspan></text>
+  <circle cx="312" cy="92" r="5" class="active"/>
+  <text x="328" y="86" text-anchor="middle" class="math" id="label-8" xml:space="preserve"><tspan font-style="italic">s</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">1</tspan></text>
+  <circle cx="312" cy="288" r="5" class="active"/>
+  <text x="328" y="302" text-anchor="middle" class="math" id="label-9" xml:space="preserve"><tspan font-style="italic">s</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">ℓ</tspan></text>
+  <text x="398" y="195" text-anchor="middle" class="math" id="label-10" xml:space="preserve"><tspan font-style="normal">…</tspan></text>
+  <text x="227" y="326" text-anchor="middle" class="note" id="label-11" xml:space="preserve">length ℓ+2</text>
+  <rect x="458" y="12" width="430" height="326" rx="8" class="panel"/>
+  <rect x="459" y="13" width="428" height="34" rx="7" class="header"/>
+  <text x="472" y="35" text-anchor="start" class="title" id="label-12" xml:space="preserve">(b) Closure through the centre <tspan class="m"><tspan font-style="italic">v</tspan></tspan></text>
+  <line x1="686.0" y1="190.0" x2="625.2" y2="106.3" class="edge"/>
+  <line x1="625.2" y1="106.3" x2="526.8" y2="138.3" class="edge"/>
+  <line x1="526.8" y1="138.3" x2="526.8" y2="241.7" class="edge"/>
+  <line x1="526.8" y1="241.7" x2="625.2" y2="273.7" class="edge"/>
+  <line x1="625.2" y1="273.7" x2="686.0" y2="190.0" class="edge"/>
+  <line x1="598" y1="190" x2="686.0" y2="190.0" class="edge"/>
+  <line x1="598" y1="190" x2="625.2" y2="106.3" class="focus"/>
+  <line x1="598" y1="190" x2="526.8" y2="138.3" class="edge"/>
+  <line x1="598" y1="190" x2="526.8" y2="241.7" class="edge"/>
+  <line x1="598" y1="190" x2="625.2" y2="273.7" class="focus"/>
+  <path d="M 758 92 Q 828 102, 818 190 Q 828 278, 758 288" class="contact"/>
+  <line x1="758" y1="92" x2="686.0" y2="190.0" class="edge"/>
+  <line x1="758" y1="92" x2="625.2" y2="106.3" class="focus"/>
+  <line x1="758" y1="288" x2="625.2" y2="273.7" class="focus"/>
+  <circle cx="598" cy="190" r="5" class="active"/>
+  <text x="590" y="214" text-anchor="middle" class="math" id="label-13" xml:space="preserve"><tspan font-style="italic">v</tspan></text>
+  <circle cx="686.0" cy="190.0" r="5" class="vertex"/>
+  <text x="704.0" y="206.0" text-anchor="middle" class="math" id="label-14" xml:space="preserve"><tspan font-style="italic">v</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">1</tspan></text>
+  <circle cx="625.2" cy="106.3" r="5" class="active"/>
+  <text x="619.2" y="94.3" text-anchor="middle" class="math" id="label-15" xml:space="preserve"><tspan font-style="italic">v</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">2</tspan></text>
+  <circle cx="526.8" cy="138.3" r="5" class="vertex"/>
+  <text x="506.8" y="136.3" text-anchor="middle" class="math" id="label-16" xml:space="preserve"><tspan font-style="italic">v</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">3</tspan></text>
+  <circle cx="526.8" cy="241.7" r="5" class="vertex"/>
+  <text x="506.8" y="257.7" text-anchor="middle" class="math" id="label-17" xml:space="preserve"><tspan font-style="italic">v</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">4</tspan></text>
+  <circle cx="625.2" cy="273.7" r="5" class="active"/>
+  <text x="619.2" y="299.7" text-anchor="middle" class="math" id="label-18" xml:space="preserve"><tspan font-style="italic">v</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">5</tspan></text>
+  <circle cx="758" cy="92" r="5" class="active"/>
+  <text x="774" y="86" text-anchor="middle" class="math" id="label-19" xml:space="preserve"><tspan font-style="italic">s</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">1</tspan></text>
+  <circle cx="758" cy="288" r="5" class="active"/>
+  <text x="774" y="302" text-anchor="middle" class="math" id="label-20" xml:space="preserve"><tspan font-style="italic">s</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">ℓ</tspan></text>
+  <text x="844" y="195" text-anchor="middle" class="math" id="label-21" xml:space="preserve"><tspan font-style="normal">…</tspan></text>
+  <text x="673" y="326" text-anchor="middle" class="note" id="label-22" xml:space="preserve">length ℓ+3</text>
+</svg>

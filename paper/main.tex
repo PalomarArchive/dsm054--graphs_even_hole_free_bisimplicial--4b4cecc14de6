@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{example}{Example}[section]
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\usepackage{needspace}
+\usepackage{etoolbox}
+% Keep theorem-like statements together on one page where possible.
+\makeatletter
+\newcommand\keepstatement{\needspace{7\baselineskip}%
+  \interlinepenalty=10000 \clubpenalty=10000 \widowpenalty=10000
+  \displaywidowpenalty=10000 \predisplaypenalty=10000 \postdisplaypenalty=10000
+  \@itempenalty=10000 \@beginparpenalty=10000 \@endparpenalty=10000}
+\makeatother
+\AtBeginEnvironment{theorem}{\keepstatement}
+\AtBeginEnvironment{lemma}{\keepstatement}
+\AtBeginEnvironment{corollary}{\keepstatement}
+\AtBeginEnvironment{observation}{\keepstatement}
+\AtBeginEnvironment{example}{\keepstatement}
+% Optional layout check: compile with \def\checkstatements{} to record the
+% page on which each statement ends (inline marks, so pagination is unchanged).
+\ifdefined\checkstatements
+  \newwrite\stmtlog\immediate\openout\stmtlog=\jobname.stm
+  \newcommand\stmtend{\ifhmode\unskip\edef\stmtx{\noexpand\write\noexpand\stmtlog{\thetheorem\space\noexpand\thepage}}\stmtx\fi}
+  \AtEndEnvironment{theorem}{\stmtend}\AtEndEnvironment{lemma}{\stmtend}
+  \AtEndEnvironment{corollary}{\stmtend}\AtEndEnvironment{observation}{\stmtend}
+\fi
+\newcommand{\anti}{\operatorname{anti}}
+\newcommand{\adj}{\sim}
+\newcommand{\proofdiagram}[2][\linewidth]{%
+  \includegraphics[width=#1,height=.78\textheight,keepaspectratio]{figures/svg/#2.pdf}} 
+\title{Even-hole-free graphs always had bisimplicial vertices}
+\author{D.S.\ McNeil\\ Unaffiliated\thanks{Email: \href{mailto:dsm054@gmail.com}{dsm054@gmail.com}.
+  ORCID: \orcidlink{0009-0006-4662-0469}\ \href{https://orcid.org/0009-0006-4662-0469}{0009-0006-4662-0469}}}
+\date{}
+\begin{document} \maketitle \begin{abstract} We prove that if a finite
+even-hole-free graph contains a non-dominating hole, then it has a
+bisimplicial vertex outside the closed neighbourhood of that hole.
+This is the hole assertion of Theorem~1.2 of Addario-Berry, Chudnovsky,
+Havet, Reed and Seymour (2008), whose proof was subsequently found to
+contain an error. By the same simultaneous induction we also prove the
+corresponding assertion for cliques of size at most two, established
+by Chudnovsky and Seymour (2023) by a different method; together these
+give a self-contained proof of both assertions, which has been
+formalized in Lean~4. The argument uses domination by induced paths,
+the geometry of their contact intervals, and parity-preserving graph
+reductions with explicit neighbourhood restoration. The restoration
+step that failed in the original proof is replaced by an extremal
+descent within the completed graph. \end{abstract} 
+\input{introduction} \input{preliminaries} \input{connectors} 
+\input{reductions} \input{notation} \FloatBarrier\part{The hole assertion} 
+\input{hole-attachments} \input{hole-completion} \input{hole-pivot} 
+\FloatBarrier\part{The edge assertion} \input{edge-support} \input{edge-nonclique} \FloatBarrier 
+\input{edge-cliques} \input{edge-finish} \FloatBarrier\input{induction-finish} 
+\section*{Declaration of generative AI and AI-assisted technologies in
+the manuscript preparation process}
+The author made extensive use of generative AI systems throughout this
+work, in sustained mathematical discussions. GPT-6.2 Sol (OpenAI) carried
+out most of the mathematical exploration and was used extensively in
+developing the proof and its Lean~4 formalization; GPT-6.2 Astra (OpenAI)
+contributed later simplifications of the proof. Claude Opus~5.5, Claude
+Sonnet~5.5 and Claude Haiku~5.5 (Anthropic) were used in developing the
+formalization and in preparing and revising the manuscript. Gemini~4 Neon
+(Google DeepMind) was used to review the manuscript. The author reviewed
+and edited all generated material and takes full responsibility for the
+mathematical claims and their presentation.
+The principal results have been formalized in Lean~4 with AI assistance
+and checked by the Lean kernel; the formal development is identified in
+Section~\ref{sec:introduction} and its correspondence with the
+manuscript in Section~\ref{sec:assembly}. The manuscript presents a
+self-contained mathematical proof, with the formalization providing
+independent machine verification of the stated results.
+\par\medskip
+\noindent\textbf{Licence.}
+The manuscript is made available under the
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International licence},
+to the extent that copyright and similar rights subsist and are held
+by the author.
+\bibliographystyle{plain} \bibliography{references} \end{document}

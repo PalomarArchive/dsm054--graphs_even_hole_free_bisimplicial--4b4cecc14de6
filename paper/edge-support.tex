@@ -1,0 +1,219 @@
+\section{The protected edge: support geometry}\label{sec:edge-support}
+
+\begin{theorem}[Protected-edge induction]\label{thm:edge-induction}
+Let \(G\) be a finite even-hole-free graph, and suppose that
+Theorem~\ref{thm:main} holds for every even-hole-free graph
+with strictly fewer vertices than \(G\).
+Assume also that the hole assertion of Theorem~\ref{thm:main}
+holds for \(G\).
+If \(xy\) is an edge of \(G\) with
+\(\anti_G(\{x,y\})\ne\varnothing\), then
+\(\anti_G(\{x,y\})\) contains a vertex bisimplicial in \(G\).
+\end{theorem}
+
+The proof occupies this part of the paper.
+The current-order hole assertion in the hypothesis is
+the hole-protection conclusion of Theorem~\ref{thm:main}
+for \(G\), available from Theorem~\ref{thm:hole-induction}.
+
+We return to the inductive setup of Section~\ref{sec:prelim}
+and argue by contradiction. The symbols specific to the
+hole step are no longer in force; in this part the attachment
+classes are defined relative to an edge. Let \(xy\) be the edge in
+Theorem~\ref{thm:edge-induction}, and suppose that its
+nonempty residual \(M=\anti_G(\{x,y\})\) contains no
+vertex bisimplicial in \(G\). We partition the
+attachments into \(A,B,C\), consisting of those adjacent
+to \(x\) only, to \(y\) only, and to both, respectively.
+We call \(A,B\) the \emph{exclusive sides} and \(C\) the \emph{common
+attachments}. An induced connector from \(A\) to \(B\)
+through \(M\) is called an \emph{exclusive connector}. Symmetry in the edge step always exchanges
+\((x,A)\) with \((y,B)\). As before \(S_z=N(z)\cap M\) is the support of
+an attachment \(z\); for any family \(D\) of attachments put
+\[
+ P_D=\bigcup_{z\in D}S_z.
+\]
+
+Our first step is to show that every exclusive connector
+has even length and dominates \(M\), and to derive the
+geometry of the common-attachment supports.
+If one exclusive side is not a clique,
+Section~\ref{sec:nonclique-side} excludes the all-plus case and
+establishes a local boundary-completeness property, permitting
+a smaller graph to be formed by replacing the protector.
+If both exclusive sides are cliques,
+Section~\ref{sec:clique-sides} establishes that all common
+attachments form a clique, and uses a safe join to show
+that a common attachment missing both exclusive sides exists.
+Section~\ref{sec:neutral-separator} then uses a maximal
+support of an attachment missing both sides to obtain the final safe join.
+
+By Lemma~\ref{lem:effective}, \(G[M]\) is connected and
+all supports are nonempty. The sides \(A,B\) are anticomplete,
+by square exclusion through \(xy\). If \(A\) were empty,
+deleting \(x\) and protecting \(y\) would leave precisely
+\(M\) as the antineighbourhood, with the neighbourhoods
+of all vertices of \(M\) unchanged. Similarly \(B\ne\varnothing\).
+
+\begin{observation}[Shared-protector square rule]\label{obs:shared-protector}
+Two attachments sharing both a protecting neighbour and
+a neighbour in \(M\) are adjacent.
+\end{observation}
+This is square exclusion (Observation~\ref{obs:square})
+through the two shared neighbours, which are nonadjacent.
+Thus, for each \(m\in M\), its neighbours in \(A\cup C\)
+form a clique, as do its neighbours in \(B\cup C\).
+In particular no claw centred in \(M\) has three attachment
+leaves. Corollary~\ref{cor:proper-support}
+implies that all attachment supports are proper subsets of
+\(M\); in particular \(|M|\ge2\).
+
+The use of the current-order hole assertion to force holes
+through the protecting edge to be dominating is already
+the first part of claim~(2) in the proof of Theorem~5.1
+of~\cite{abchrs2008}.
+The following lemma records its consequence for the entire
+family of exclusive connectors.
+
+\begin{lemma}[Exclusive connectors]\label{lem:exclusive}
+Every induced connector from \(A\) to \(B\) through \(M\)
+has even length and dominates \(M\).
+\end{lemma}
+\begin{proof}
+We close such a connector, with endpoints \(a\in A,b\in B\),
+through \(a,x,y,b\). The resulting induced hole has odd
+length, so the connector has even length. Any vertex of
+\(M\) missed by the connector misses the hole. Since the
+hole contains both \(x,y\), its antineighbourhood is
+contained in \(M\). The current-order hole assertion would
+give a bisimplicial vertex in \(M\), a contradiction.
+\end{proof}
+
+Two further consequences
+of square and even-hole exclusion will be used repeatedly.
+\begin{observation}[Shared-protector parity]\label{obs:shared-parity}
+A connector through \(M\) between distinct nonadjacent
+attachments sharing a protecting neighbour has odd length.
+\end{observation}
+This follows by closing the connector through the shared
+protecting neighbour.
+
+\begin{observation}[Opposite support differences]\label{obs:opposite-differences}
+For adjacent attachments \(d,e\), the sets
+\(S_d\setminus S_e\) and \(S_e\setminus S_d\) are anticomplete.
+\end{observation}
+A cross-edge would close a square with \(d,e\).
+
+\begin{lemma}[No universal residual vertex]\label{lem:no-universal}
+No vertex of \(M\) is universal in \(G[M]\), that is,
+adjacent to every other vertex of \(M\).
+\end{lemma}
+\begin{proof}
+Suppose otherwise, and let \(p\) be a universal vertex
+maximizing \(|N(p)\cap A|\). If an attachment
+\(z\) misses \(p\), then \(S_z\) is a clique by square
+exclusion through \(p,z\).
+
+By Lemma~\ref{lem:deletion}, deleting \(p\) gives a
+vertex \(m\in M\setminus\{p\}\) centring a claw in \(G\)
+with leaves \(p,d,e\).
+By universality of \(p\), both \(d,e\) are attachments.
+They cannot share a protector, since they share the
+neighbour \(m\) and are nonadjacent. Say \(d\in A,e\in B\).
+Both \(S_d,S_e\) are cliques, as \(d,e\) miss \(p\).
+The connector \(d,m,e\) dominates \(M\), so \(m\) is
+universal in \(G[M]\): it sees every other member of
+\(S_d\cup S_e\) by cliqueness, and every remaining
+vertex by domination.
+
+Every \(A\)-neighbour \(a\) of \(p\) sees \(m\), since
+otherwise \(a,p,m,e\) would be an odd exclusive connector.
+Moreover \(m\) sees \(d\in A\), which \(p\) misses.
+Thus \(N(p)\cap A\subsetneq N(m)\cap A\), contrary to
+the maximal choice of \(p\).
+\end{proof}
+
+\begin{lemma}[Component contacts]\label{lem:component-contacts}
+For \(d\in A\), every component of \(G[M\setminus S_d]\)
+contacts \(B\), and symmetrically with \(A,B\) exchanged.
+For \(c\in C\), every component of \(G[M\setminus S_c]\)
+contacts an attachment in \(A\) missing \(c\) and an
+attachment in \(B\) missing \(c\).
+\end{lemma}
+\begin{proof}
+In the first assertion, suppose a component \(D\) misses
+\(B\). The edge \(xd\) misses \(D\); each residual
+boundary vertex sees \(d\), and every attachment on the
+boundary sees \(x\). The restriction to \(N_G[D]\cup\{x,d\}\)
+omits \(y\). Lemma~\ref{lem:local} gives a contradiction.
+
+For the second assertion, suppose, for example, that all
+\(B\)-attachments contacting a component \(D\) see \(c\).
+We use the edge \(xc\). Every residual boundary vertex
+and every contacting \(B\)-attachment sees \(c\); the other
+attachment contacts see \(x\). Again the restriction
+omits \(y\) and Lemma~\ref{lem:local} applies.
+\end{proof}
+
+An exclusive connector is \emph{clean relative to \(c\in C\)}
+if it misses \(c\). Its endpoints then miss \(c\), and its
+interior avoids \(S_c\). By Lemma~\ref{lem:component-contacts}
+such a connector exists through every component of
+\(G[M\setminus S_c]\).
+
+\begin{lemma}[Common support intervals]\label{lem:common-intervals}
+For each \(c\in C\), the set \(S_c\) is a clique.
+On every exclusive connector \(P=(p_0,\ldots,p_L)\)
+clean relative to \(c\), the closed contact sets \(I_P(s)\),
+\(s\in S_c\), are nonempty intervals with odd extreme
+indices, and any two of these intervals intersect.
+\end{lemma}
+\begin{proof}
+Such connectors exist: \(S_c\) is proper, so
+\(G[M\setminus S_c]\) has a component, and
+Lemma~\ref{lem:component-contacts} supplies a clean connector
+through it. Thus the clique assertion below is not vacuous.
+Every \(s\in S_c\) lies outside \(P\) and misses its
+endpoints, by the shared-protector square rule (Observation~\ref{obs:shared-protector}). By Lemma~\ref{lem:exclusive}, parity and domination hold
+for all exclusive connectors, whether or not they avoid \(c\).
+Lemma~\ref{lem:convexity} therefore shows that the
+contacts of \(s\) on \(P\) form a nonempty interval
+\([i_s,j_s]\subseteq[1,L-1]\).
+Writing \(a=p_0\), we close the prefix through
+\(p_{i_s},s,c,x,a\); this gives an induced hole of
+length \(i_s+4\). Hence \(i_s\) is odd.
+The reversed argument through \(y\), using even \(L\),
+gives odd \(j_s\).
+
+If distinct \(s,t\in S_c\) were nonadjacent, the even
+bridge \(s,c,t\) would force their contact intervals
+on the interior range of \(P\) to be disjoint with
+inner extremes of opposite parity, by
+Lemma~\ref{lem:even-bridge}. Both inner extremes are
+odd, a contradiction. Thus \(S_c\) is a clique.
+
+If two intervals are disjoint, we interchange \(s,t\)
+if necessary so that \(j_s<i_t\).
+We replace the segment of \(P\) between \(p_{i_s}\) and
+\(p_{j_t}\) by
+\[
+ p_{i_s},s,t,p_{j_t}.
+\]
+This is induced: \(t\) misses \(p_{i_s}\), \(s\) misses
+\(p_{j_t}\), and neither has a contact outside the
+replaced segment. The new path is an exclusive connector
+through \(M\), in which an even-length segment has been
+replaced by three edges. This contradicts
+Lemma~\ref{lem:exclusive}. Thus any two intervals intersect.
+\end{proof}
+
+Figure~\ref{fig:common-support-intervals} illustrates the
+parity contradiction and the two closures giving odd extreme indices.
+
+\begin{figure}[tbp]
+\centering
+\proofdiagram{common-support-intervals}
+\caption{Contact intervals on a clean even exclusive connector, in the order of the proof. (a)~The two induced closures that force the extreme indices to be odd. (b)~Disjoint intervals would permit a three-edge splice in place of an even segment. (c)~Consequently a singleton interval's index belongs to every other interval. The bars encode entire contact intervals; only selected graph edges are drawn. Cliqueness of \(S_c\) is the even-bridge argument of Figure~\ref{fig:even-bridges}.}
+\label{fig:common-support-intervals}
+\end{figure}
+

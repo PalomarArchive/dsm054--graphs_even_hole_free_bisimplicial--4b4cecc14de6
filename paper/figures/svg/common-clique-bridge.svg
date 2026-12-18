@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="392" viewBox="0 0 900 392" role="img">
+  <title>Lemma 10.7, length three: an even bridge u,c,x,e,v with u on the clean connector.</title>
+  <style>
+svg { font-family: "STIX Two Text", "DejaVu Serif", serif; font-size: 16px; color: #243144; }
+text { fill: #243144; }
+.title { font-family: "DejaVu Sans", sans-serif; font-size: 17px; font-weight: 600; }
+.note { font-family: "DejaVu Sans", sans-serif; font-size: 13px; }
+.small { font-size: 13px; }
+.math { font-style: normal; }
+.m { font-family: "STIX Two Text", "DejaVu Serif", serif; font-weight: normal; }
+text.note > tspan.m { font-size: 14px; }
+text.title > tspan.m { font-size: 18px; font-weight: 600; }
+.panel { fill: white; stroke: #d2dbe5; stroke-width: 1.2; }
+.header { fill: #edf2f7; stroke: none; }
+.region { fill: #eaf2fa; stroke: #6589b1; stroke-width: 1.4; }
+.region-dark { fill: #c8dcef; stroke: #476f9f; stroke-width: 1.5; }
+.region-pale { fill: #f4f7fa; stroke: #8e9daf; stroke-width: 1.2; }
+.outline { fill: none; stroke: #8292a5; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.deleted { fill: #f4f4f4; stroke: #a0a6ad; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.edge { fill: none; stroke: #273344; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.focus { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.new { fill: none; stroke: #2369ad; stroke-width: 2.6; stroke-dasharray: 6 4; stroke-linecap: round; }
+.new-focus { fill: none; stroke-dasharray: 9 5; stroke-linecap: round; }
+.faint { fill: none; stroke: #a8b3c0; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.contact { fill: none; stroke: #647a94; stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; }
+.vertex { fill: white; stroke: #273344; stroke-width: 1.5; }
+.active { fill: #d0e3f6; stroke: #2369ad; stroke-width: 1.6; }
+.muted { fill: #e9edf1; stroke: #9da9b6; stroke-width: 1.3; }
+.bar1 { fill: #b2cee9; stroke: #6589b1; stroke-width: 1; }
+.bar2 { fill: #799fcb; stroke: #476f9f; stroke-width: 1; }
+.accent { fill: #2369ad; }
+.forced { fill: none; stroke: #2369ad; stroke-width: 2.6; stroke-dasharray: 11 3 2 3; stroke-linecap: butt; }
+.focus, .new-focus, .highlight { stroke: #2369ad; stroke-width: 4.2; }
+.nonedge { fill: none; stroke: #9aa5b1; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.cross { fill: none; stroke: #273344; stroke-width: 2; stroke-linecap: round; }
+.box { fill: #f4f7fa; stroke: #8e9daf; stroke-width: 1.2; }
+.box-key { fill: #eaf2fa; stroke: #476f9f; stroke-width: 1.5; }
+.box-alt { fill: white; stroke: #8292a5; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.flow { fill: none; stroke: #476f9f; stroke-width: 1.8; }
+.flow-alt { fill: none; stroke: #8292a5; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.arrowhead { fill: #476f9f; stroke: none; }
+.arrowhead-alt { fill: #8292a5; stroke: none; }
+.range { fill: #f1f5f9; stroke: #b6c3d1; stroke-width: 1; stroke-dasharray: 4 3; }
+.alt { fill: none; stroke: #b9cde3; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="900" height="392" fill="white"/>
+  <rect x="12" y="12" width="876" height="368" rx="8" class="panel"/>
+  <rect x="13" y="13" width="874" height="34" rx="7" class="header"/>
+  <text x="26" y="35" text-anchor="start" class="title" id="label-1" xml:space="preserve">Restricting to one side of the unique contact <tspan class="m"><tspan font-style="italic">u</tspan><tspan font-style="normal">=</tspan><tspan font-style="italic">p</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">6</tspan></tspan> of <tspan class="m"><tspan font-style="italic">c</tspan></tspan></text>
+  <rect x="164" y="212" width="308" height="52" rx="6" class="range"/>
+  <text x="318" y="284" text-anchor="middle" class="note" id="label-2" xml:space="preserve">range  [1,5]</text>
+  <line x1="120" y1="238" x2="186" y2="238" class="edge"/>
+  <line x1="186" y1="238" x2="252" y2="238" class="edge"/>
+  <line x1="252" y1="238" x2="318" y2="238" class="edge"/>
+  <line x1="318" y1="238" x2="384" y2="238" class="focus"/>
+  <line x1="384" y1="238" x2="450" y2="238" class="focus"/>
+  <line x1="450" y1="238" x2="516" y2="238" class="focus"/>
+  <line x1="516" y1="238" x2="582" y2="238" class="edge"/>
+  <line x1="582" y1="238" x2="648" y2="238" class="edge"/>
+  <line x1="648" y1="238" x2="714" y2="238" class="edge"/>
+  <line x1="714" y1="238" x2="780" y2="238" class="edge"/>
+  <circle cx="120" cy="238" r="5" class="vertex"/>
+  <text x="120" y="226" text-anchor="middle" class="math" id="label-3" xml:space="preserve"><tspan font-style="italic">a</tspan></text>
+  <circle cx="186" cy="238" r="5" class="vertex"/>
+  <text x="186" y="260" text-anchor="middle" class="math" id="label-4" xml:space="preserve"><tspan font-style="normal">1</tspan></text>
+  <circle cx="252" cy="238" r="5" class="vertex"/>
+  <text x="252" y="260" text-anchor="middle" class="math" id="label-5" xml:space="preserve"><tspan font-style="normal">2</tspan></text>
+  <circle cx="318" cy="238" r="5" class="active"/>
+  <text x="318" y="260" text-anchor="middle" class="math" id="label-6" xml:space="preserve"><tspan font-style="normal">3</tspan></text>
+  <circle cx="384" cy="238" r="5" class="active"/>
+  <text x="384" y="260" text-anchor="middle" class="math" id="label-7" xml:space="preserve"><tspan font-style="normal">4</tspan></text>
+  <circle cx="450" cy="238" r="5" class="active"/>
+  <text x="450" y="260" text-anchor="middle" class="math" id="label-8" xml:space="preserve"><tspan font-style="normal">5</tspan></text>
+  <circle cx="516" cy="238" r="5" class="vertex"/>
+  <circle cx="582" cy="238" r="5" class="vertex"/>
+  <text x="582" y="260" text-anchor="middle" class="math" id="label-9" xml:space="preserve"><tspan font-style="normal">7</tspan></text>
+  <circle cx="648" cy="238" r="5" class="vertex"/>
+  <text x="648" y="260" text-anchor="middle" class="math" id="label-10" xml:space="preserve"><tspan font-style="normal">8</tspan></text>
+  <circle cx="714" cy="238" r="5" class="vertex"/>
+  <text x="714" y="260" text-anchor="middle" class="math" id="label-11" xml:space="preserve"><tspan font-style="normal">9</tspan></text>
+  <circle cx="780" cy="238" r="5" class="vertex"/>
+  <text x="780" y="226" text-anchor="middle" class="math" id="label-12" xml:space="preserve"><tspan font-style="italic">b</tspan></text>
+  <circle cx="516" cy="238" r="6" class="active"/>
+  <text x="518" y="262" text-anchor="middle" class="math" id="label-13" xml:space="preserve"><tspan font-style="italic">u</tspan><tspan font-style="normal">=</tspan><tspan font-style="italic">p</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">6</tspan></text>
+  <line x1="516" y1="238" x2="556" y2="140" class="focus"/>
+  <line x1="556" y1="140" x2="404" y2="70" class="focus"/>
+  <line x1="404" y1="70" x2="272" y2="92" class="focus"/>
+  <line x1="272" y1="92" x2="246" y2="160" class="focus"/>
+  <line x1="246" y1="160" x2="318" y2="238" class="focus"/>
+  <circle cx="556" cy="140" r="5" class="active"/>
+  <text x="572" y="144" text-anchor="middle" class="math" id="label-14" xml:space="preserve"><tspan font-style="italic">c</tspan></text>
+  <circle cx="404" cy="70" r="5" class="active"/>
+  <text x="404" y="56" text-anchor="middle" class="math" id="label-15" xml:space="preserve"><tspan font-style="italic">x</tspan></text>
+  <circle cx="272" cy="92" r="5" class="active"/>
+  <text x="256" y="92" text-anchor="middle" class="math" id="label-16" xml:space="preserve"><tspan font-style="italic">e</tspan></text>
+  <circle cx="246" cy="160" r="5" class="active"/>
+  <text x="230" y="164" text-anchor="middle" class="math" id="label-17" xml:space="preserve"><tspan font-style="italic">v</tspan></text>
+  <text x="40" y="314" text-anchor="start" class="math" id="label-18" xml:space="preserve"><tspan font-style="italic">I</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">P</tspan><tspan font-style="normal">(</tspan><tspan font-style="italic">v</tspan><tspan font-style="normal">)</tspan></text>
+  <rect x="180" y="302" width="144" height="14" rx="3" class="bar1"/>
+  <text x="40" y="338" text-anchor="start" class="math" id="label-19" xml:space="preserve"><tspan font-style="italic">I</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">P</tspan><tspan font-style="normal">(</tspan><tspan font-style="italic">u</tspan><tspan font-style="normal">)∩[1,5]</tspan></text>
+  <rect x="444" y="326" width="12" height="14" rx="3" class="bar2"/>
+  <text x="625" y="300" text-anchor="start" class="note" id="label-20" xml:space="preserve"><tspan class="m"><tspan font-style="italic">c</tspan></tspan> sees only <tspan class="m"><tspan font-style="italic">p</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">6</tspan></tspan>, at an even index;</text>
+  <text x="625" y="320" text-anchor="start" class="note" id="label-21" xml:space="preserve">on [1,5] the contact of <tspan class="m"><tspan font-style="italic">u</tspan></tspan> is {5}, odd.</text>
+  <text x="625" y="340" text-anchor="start" class="note" id="label-22" xml:space="preserve"><tspan class="m"><tspan font-style="italic">x</tspan></tspan> misses <tspan class="m"><tspan font-style="italic">M</tspan></tspan>; <tspan class="m"><tspan font-style="italic">e</tspan></tspan> misses <tspan class="m"><tspan font-style="italic">P</tspan></tspan> (clean).</text>
+  <text x="450" y="368" text-anchor="middle" class="note" id="label-23" xml:space="preserve">The hole <tspan class="m"><tspan font-style="italic">v</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">p</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">3</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">p</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">4</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">p</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">5</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">u</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">c</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">x</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">e</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">v</tspan></tspan> has length 8.</text>
+  <text x="700" y="92" text-anchor="middle" class="note" id="label-24" xml:space="preserve">even bridge <tspan class="m"><tspan font-style="italic">u</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">c</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">x</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">e</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">v</tspan></tspan></text>
+  <text x="700" y="112" text-anchor="middle" class="note" id="label-25" xml:space="preserve">of length four</text>
+</svg>

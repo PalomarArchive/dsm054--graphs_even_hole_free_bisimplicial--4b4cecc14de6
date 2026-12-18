@@ -1,0 +1,266 @@
+\section{Contact intervals of dominating connectors}
+\label{sec:connectors}
+
+In this section \(M\subseteq V(G)\) is an arbitrary set;
+the induction assumptions of Section~\ref{sec:prelim} do
+not apply. The graph hypotheses are stated locally:
+some arguments need only square exclusion, together with
+the specified parity and domination rules. The parity hypotheses
+concern specified families of connectors, not arbitrary
+paths in \(G\). We call a connector \emph{admissible} if it belongs
+to the family specified in the lemma under consideration.
+
+The domination hypothesis is related to the notion of a
+dominating pair in the work of Corneil, Olariu and
+Stewart~\cite{cos1997} on asteroidal-triple-free graphs.
+In the fixed-endpoint case, if all induced \(a\)--\(b\)
+connectors through \(M\) dominate \(M\), then every
+\(a\)--\(b\) path in \(G[M\cup\{a,b\}]\) is dominating:
+it contains an induced \(a\)--\(b\) path. Thus \(a,b\)
+are a dominating pair in this induced subgraph.
+Our additional uniform-parity hypothesis is the even- or
+odd-pair condition in the path-parity literature~\cite{eflmp1997}.
+Uniform parity and domination, together with square
+exclusion, already force the first two contact-interval
+properties below.
+
+The parity and domination assumptions apply to every connector
+in that family, including those obtained by rerouting a chosen
+path; domination includes the endpoints. In the gate argument
+we minimize over a smaller allowed region \(E\subseteq M\)
+containing the supports, but the parity and domination rules
+still concern the full family through \(M\). For example, in the edge step every connector from an
+attachment seeing only one endpoint of the protecting edge to
+one seeing only the other endpoint, through the prescribed
+antineighbourhood, has even length and dominates that
+antineighbourhood (Lemma~\ref{lem:exclusive}). One may choose a
+particular such connector avoiding some additional vertex, but
+a rerouting need not avoid that vertex: it need only belong
+to the original family.
+
+\begin{lemma}[Initial contact intervals]\label{lem:prefix}
+Let \(G\) be square-free. Let \(A\) be a set of vertices
+outside \(M\), and let \(d\notin M\cup A\) be anticomplete
+to \(A\).
+Suppose all connectors from \(A\) to \(d\) through \(M\)
+have the same parity and dominate \(M\).
+If \(P=(a=p_0,p_1,\ldots,p_L=d)\) is such a connector,
+the contacts of any \(a'\in A\) with its interior are
+either empty or exactly \(p_1,\ldots,p_j\), where \(j\)
+is odd.
+\end{lemma}
+\begin{proof}
+We take the last contact \(p_j\), if one exists.
+The path \(a',p_j,\ldots,p_L\) is an admissible induced
+connector of length \(L-j+1\). Equality of parities
+implies that \(j\) is odd. Each \(p_i\) for
+\(1\le i\le j-2\) belongs to \(M\) and is outside and
+anticomplete to the suffix \(p_j,\ldots,p_L\).
+Since the new connector dominates \(M\), each such \(p_i\)
+sees \(a'\). If \(j\ge3\),
+square exclusion with \(p_{j-2},p_{j-1},p_j,a'\) forces
+the remaining contact \(p_{j-1}\).
+\end{proof}
+
+For an induced path \(P=(p_0,\ldots,p_L)\) and a vertex
+\(v\), we define its \emph{closed contact set} on \(P\) by
+\[
+ I_P(v)=\{i:0\le i\le L,\ p_i=v\text{ or }v\adj p_i\}.
+\]
+The \emph{extreme indices} of a nonempty contact set are its
+minimum and maximum.
+
+
+
+\begin{lemma}[Contact convexity]\label{lem:convexity}
+Let \(G\) be square-free and let \(a,b\) be distinct
+vertices. Suppose all \(a\)--\(b\) connectors through \(M\) have
+the same parity and dominate \(M\). Then for each
+such connector \(P\) and each \(v\in M\), \(I_P(v)\)
+is a nonempty interval of integers.
+\end{lemma}
+\begin{proof}
+If \(v\) lies on \(P\), inducedness proves the assertion.
+Otherwise domination gives a contact. Let \(i,j\) be
+its first and last contact indices. There is nothing
+to prove if \(j-i\le1\). Otherwise we replace the segment
+between \(p_i,p_j\) by \(p_i,v,p_j\). This is an admissible
+induced connector by extremality and \(v\in M\), so
+equality of parities forces \(j-i\) even.
+
+If \(j-i=2\), square exclusion gives the middle contact.
+If \(j-i\ge4\), each \(p_r\) with \(i+2\le r\le j-2\)
+is in \(M\) and outside and anticomplete to all retained
+old path vertices. Domination by the new path forces
+it to see \(v\). The two remaining possible gaps
+at \(i+1\) and \(j-1\) are filled by square exclusion
+using contacts at \(i,i+2\) and \(j-2,j\), respectively.
+\end{proof}
+
+Figure~\ref{fig:contact-convexity} illustrates the case of a
+four-edge segment between extreme contacts.
+
+\begin{figure}[tbp]
+\centering
+\proofdiagram{contact-convexity}
+\caption{Contact convexity in a square-free graph. (a)~A hypothetical starting configuration: the heavy rerouted path replaces the segment between the extreme contacts by \(p_2,v,p_6\), is admissible, and so preserves parity. (b)~The dash-dot edges are original edges forced by the argument: \(vp_4\) by domination of the rerouted path, then \(vp_3,vp_5\) by square exclusion. The light dashed segment is the part of \(P\) omitted by the rerouting.}
+\label{fig:contact-convexity}
+\end{figure}
+
+
+
+
+
+We use the term \emph{even bridge} for an induced path of positive
+even length joining two distinct vertices, with its interior
+separated from the relevant part of a reference path as below.
+
+
+
+\begin{lemma}[Even bridges]\label{lem:even-bridge}
+Let \(G\) be even-hole-free.
+Let \(P=(p_0,\ldots,p_L)\) be an induced path and \(B\)
+an induced path of positive even length with distinct
+endpoints \(s,t\). For some \(0\le l\le r\le L\), suppose
+no \(p_i\), \(l\le i\le r\), belongs to the interior of
+\(B\), and each such \(p_i\) other than \(s,t\) is
+anticomplete to the interior of \(B\). Suppose the restricted closed contact sets
+\(I_P(s)\cap[l,r]\) and \(I_P(t)\cap[l,r]\) are nonempty
+intervals. Then they are disjoint, and their two inner
+extreme indices have opposite parity. In particular,
+the four extreme indices cannot all be odd (or all even).
+\end{lemma}
+\begin{proof}
+If the intervals intersect, their common index is a contact
+distinct from both \(s,t\), since \(s,t\) are nonadjacent.
+Closing \(B\) through that vertex gives an even hole.
+
+Thus the intervals are disjoint. We interchange \(s,t\)
+if necessary so the first lies to the left of the second.
+Let \(i\) be its last index and \(j\) the second interval's
+first index, so \(i<j\). Neither extreme can equal its
+own bridge endpoint, since the next index toward the
+other interval would be a closed contact.
+No vertex in the gap is either endpoint, by the contact
+bounds. The segment \(p_i,\ldots,p_j\), the edges
+\(sp_i,tp_j\), and \(B\) now form an induced hole:
+the extreme-index conditions exclude all additional
+endpoint contacts and the stipulated cleanliness excludes
+every remaining chord. Its length is
+\(\ell(B)+(j-i)+2\), where \(\ell(B)\) is the length of
+\(B\). Since \(\ell(B)\) is even, the hole is odd only if
+\(j-i\) is odd, proving the opposite-parity assertion.
+\end{proof}
+
+Figure~\ref{fig:even-bridges} illustrates the two forbidden
+configurations: overlapping intervals, or separated intervals
+with inner extremes of equal parity.
+
+\begin{figure}[H]
+\centering
+\proofdiagram{even-bridges}
+\caption{The forbidden configurations of Lemma~\ref{lem:even-bridge}. The bars show the whole closed contact intervals; besides \(P\), only the contacts used in the resulting cycle are drawn, and the bridge \(B\) is schematic. (a)~Intersecting intervals give an even hole, irrespective of the extreme indices. (b)~Disjoint intervals with inner extremes of equal parity also give an even hole. The outer extremes have no parity constraint. Figure~\ref{fig:common-clique-bridge} shows an application with a bridge endpoint on \(P\) and a restricted index range.}
+\label{fig:even-bridges}
+\end{figure}
+
+
+
+
+
+The last lemma permits an endpoint of \(B\) to lie on \(P\).
+Unlike the contact-convexity lemma, it concerns just the two
+displayed paths, not a family of reroutings.
+
+For comparison, Roussel--Rubio-type lemmas use path obstructions
+and anticonnected sets to force complete contacts on a path;
+see the Meyniel and weakly chordal variants
+in~\cite[Lemmas~2.2--2.3]{tv2011}. The next argument uses
+domination and uniform parity instead, propagating completeness
+across the nonedges of the attachment set.
+
+\begin{lemma}[Gate activation]\label{lem:gate}
+Assume the hypotheses of Lemma~\ref{lem:prefix}, and
+suppose \(h\notin M\cup A\cup\{d\}\) is complete to \(A\)
+and misses \(M\cup\{d\}\). Assume also that every support
+\(S_a=N(a)\cap M\), \(a\in A\), is nonempty.
+Let \(U=\bigcup_{a\in A}S_a\), and let \(E\subseteq M\)
+contain \(U\) and admit an \(A\)--\(d\) connector through
+\(E\). We choose such a connector \(P=(p_0,\ldots,p_L)\)
+of minimum length over all starting vertices in \(A\).
+Let \(g=p_2\), which we call the \emph{gate}. When \(L=2\)
+the gate is \(d\) itself; nothing below requires \(g\in M\).
+Then:
+\begin{enumerate}
+\item \(p_i\notin U\) for \(2\le i\le L\), and
+      \(p_i\) misses \(U\) for \(3\le i\le L\).
+\item If \(c,e\in A\) are distinct and nonadjacent and \(g\)
+      sees some member of \(S_c\), then \(g\) is complete
+      to \(S_e\).
+\item If the complement of \(G[A]\) is connected and has
+      at least two vertices, \(g\) is complete to \(U\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since \(A\) misses \(d\), \(L\ge2\).
+If \(p_i\in U\) for \(i\ge2\), some supporting attachment
+together with the suffix from \(p_i\) yields a shorter
+connector through \(E\). Similarly, if \(w\in U\) sees
+\(p_i\) for \(i\ge3\), the connected set consisting of a
+supporting attachment, \(w\), and that suffix has at most
+\(L-i+3\) vertices and hence supplies a connector of length
+at most \(L-i+2<L\). In particular, \(p_L=d\) misses
+\(U\) when \(L\ge3\).
+
+For (2), suppose \(w\in S_c\) sees \(g\) but \(z\in S_e\)
+misses \(g\). The supports \(S_c,S_e\) are disjoint by
+square exclusion through \(h\). The connected set
+\(\{c,w\}\cup\{p_2,\ldots,p_L\}\) contains an admissible
+connector. Domination forces \(z\) to see \(w\), since
+\(z\) is outside the set and misses \(c\) and the entire
+tail. But
+\[
+ e,z,w,g,p_3,\ldots,p_L
+\]
+is an induced connector of length \(L+1\): \(ew\) is
+absent by disjointness of supports, \(zg\) by assumption,
+and the other potential chords into the tail by (1),
+the definition of \(U\), and \(e\) missing \(d\).
+This contradicts parity.
+
+For (3) we use a general support-propagation argument.
+Suppose a property of support vertices propagates from
+any one vertex of \(S_c\) to every vertex of \(S_e\)
+whenever \(c,e\) are distinct nonadjacent members of \(A\).
+If the property holds at a vertex of \(S_c\), then it
+holds throughout the support of a nonadjacent partner of
+\(c\). Such a partner exists by the nontrivial connected
+complement hypothesis. The set of attachments whose
+entire support has the property is now nonempty and
+closed under nonadjacency, since every support is
+nonempty. Complement connectivity makes it all of \(A\).
+Apply this argument with the property of seeing \(g\)
+and the initial witness \(p_1\in S_{p_0}\), using (2).
+\end{proof}
+
+Figure~\ref{fig:gate-activation} illustrates assertion~(2).
+
+\begin{figure}[tbp]
+\centering
+\proofdiagram{gate-activation}
+\caption{Gate activation, Lemma~\ref{lem:gate}(2). The disjoint supports \(S_c,S_e\) exclude the cross-contacts \(ew,cz\). (a)~Domination of a connector in the shaded region forces the original edge \(zw\). (b)~The admissible connectors \(c,w,g,\ldots,d\) and \(e,z,w,g,\ldots,d\) differ in length by one. For \(L=2\) the tail is just \(g=d\). Only selected incidences are drawn.}
+\label{fig:gate-activation}
+\end{figure}
+
+
+\begin{lemma}[Two-sided boundary]\label{lem:two-sided}
+Let \(G\) be even-hole-free, let \(D_1,D_2\) be disjoint
+anticomplete connected sets, and let \(m\) miss both. The neighbours of \(m\) contacting
+both sets form a clique.
+\end{lemma}
+\begin{proof}
+Two nonadjacent such neighbours would be the endpoints
+of a theta with interiors in \(D_1,D_2,\{m\}\).
+\end{proof}
+
+For two vertices, a \emph{private neighbour} of one relative to
+the other is a vertex adjacent to the former and not to the latter.

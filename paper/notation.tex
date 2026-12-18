@@ -1,0 +1,81 @@
+\needspace{8\baselineskip}
+\subsection*{Notation guide}
+
+The following guide lists the persistent notation and the
+main local objects, including notation introduced later in
+the proof. It is a reference guide, not a list of standing
+assumptions. Definitions and hypotheses are given in the
+indicated sections. The guide separates persistent notation
+from local notation reused in independent arguments. The final
+table gives the scopes of the reused symbols explicitly.
+
+\medskip
+\needspace{10\baselineskip}
+\noindent\textbf{General notation}
+\[
+\begin{array}{ll}
+G & \text{original graph}\\
+Q & \text{original protector}\\
+N_G(D),N_G[D] & \text{open and closed neighbourhoods}\\
+\anti_G(D) & V(G)\setminus N_G[D]\\
+M,\ A_Q & \text{residual set and attachments to }Q\\
+S_z & N_G(z)\cap M,\ \text{support of an attachment }z\\
+I_P(v) & \text{closed contact indices on a path }P
+\end{array}
+\]
+
+\noindent\textbf{Hole assertion (Sections~\ref{sec:hole-attachments}--\ref{sec:hole-pivot})}
+\[
+\begin{array}{ll}
+H & \text{protecting hole}\\
+X,Y,K & \text{leaf attachments, hats, large attachments}\\
+K_0 & \text{nonclone large attachments}\\
+X_0,X_1,\ K^+,K^- & \text{rim parity classes}\\
+p,q & \text{markers replacing the hole}\\
+J_0,J & \text{completed exterior before and after adding markers}\\
+f,\ Q_f=\{y,k\} & \text{selected pivot and its auxiliary edge}\\
+B_f & \text{residual neighbours of }f\text{ missing }Q_f\\
+C_f & \text{selected component of }\anti_J(Q_f)\\
+L,\ D & \text{even leaf attachments missing }Q_f,\ \text{deeper component}\\
+D_* & \text{global deeper region }T\setminus B_f\\
+V' & \text{final retained set }T\cup N_J[\{p,a\}]
+\end{array}
+\]
+
+\noindent\textbf{Edge assertion (Sections~\ref{sec:edge-support}--\ref{sec:neutral-separator})}
+\[
+\begin{array}{ll}
+x,y & \text{endpoints of the protecting edge}\\
+A,B,C & \text{exclusive sides and common attachments}\\
+P_D & \displaystyle\bigcup_{z\in D}S_z\\
+A_r,A_0 & \text{universal and nonuniversal members of }A\\
+B^+,B^- & \text{members of }B\text{ complete or anticomplete to }P_{A_0}\\
+K_g & \{g\in M\setminus P_{A_0}:g\text{ is complete to }P_{A_0}\}\\
+C_A,C_B,C_0 & \text{oriented and unoriented common attachments}\\
+G_0 & G[A\cup M\cup B]\\
+V_D & N_G[D]\cup\{y\}\text{ (protector replacement)}\\
+S,K_s & \text{maximal unoriented support, clique separator }S\cup T\\
+X_A,X_B & \text{anticomplete sides of the final separator}\\
+C_R,\ Z & \text{common attachments contacting }X_B\cap M,\ \{y\}\cup C_R\\
+\mathcal F & \text{vertices in }M\setminus K_s\text{ contacting }T,C\\
+t_* & \text{selected covering vertex in }T
+\end{array}
+\]
+
+\needspace{10\baselineskip}
+\noindent\textbf{Local notation: scope of reused letters}
+\[
+\begin{array}{lll}
+\text{\textbf{Symbol}} & \text{\textbf{Hole assertion}} & \text{\textbf{Edge assertion}}\\
+U & N_J(D_*)\cap((M\setminus R)\cup X_1)
+  & P_{A_0}\text{ (§\ref{sec:nonclique-side})}\\
+T & R\cap C_f\text{ (§\ref{sec:hole-pivot})}
+  & \text{two-sided set (§\ref{sec:neutral-separator})}\\
+R & M\setminus(S_y\cup S_k)\text{ (§\ref{sec:hole-pivot})}
+  & X_B\text{ (final join)}\\
+F & \text{vertices of }M\text{ bisimplicial in }J
+  & \text{reduced graph}\\
+  & \text{(completion and pivot)}
+  & \text{(§§\ref{sec:nonclique-side}, \ref{sec:neutral-separator})}
+\end{array}
+\]

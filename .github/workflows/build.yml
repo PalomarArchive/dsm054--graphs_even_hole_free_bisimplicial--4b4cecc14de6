@@ -1,0 +1,117 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+
+      # Restore dependency packages (Mathlib sources and prebuilt oleans)
+      # keyed on the pinned manifest and toolchain. Hit: no re-download.
+      - name: Cache Lake packages
+        uses: actions/cache@v5
+        with:
+          path: .lake/packages
+          key: lake-packages-${{ runner.os }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
+          restore-keys: |
+            lake-packages-${{ runner.os }}-
+
+      # Project's own oleans (.lake/build). Lake rechecks each module by
+      # trace hash, so a stale restore is safe: only modules whose source
+      # or imports changed rebuild, plus their importers. Exact SHA hit
+      # restores everything; otherwise the newest prior build is reused.
+      - name: Cache Lake build
+        uses: actions/cache@v5
+        with:
+          path: .lake/build
+          key: lake-build-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            lake-build-${{ runner.os }}-
+
+      # Installs elan from lean-toolchain and fetches the Mathlib cache,
+      # so the build does not compile Mathlib from source.
+      - name: Build EvenHoleFreeGraphs
+        uses: leanprover/lean-action@v1
+        with:
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Axiom audit
+        run: lake env lean scripts/audit_simultaneous.lean > audit.log 2>&1
+
+      # Gate: fails unless all required roots print and use only propext,
+      # Classical.choice, Quot.sound (no sorryAx, no other axioms).
+      - name: Enforce axiom policy
+        run: python3 -u scripts/check_axioms.py audit.log
+
+      - name: Upload audit log
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: audit-log
+          path: audit.log
+          if-no-files-found: warn
+
+  # Comparator: independent kernel re-check of all five headline targets
+  # against Challenge.lean, inside a bubblewrap sandbox (COMPARATOR_BWRAP). Runs only
+  # after `lean` passes, reusing its caches. Separate job so a comparator
+  # failure is visible without hiding build or audit results.
+  comparator:
+    needs: lean
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cache Lake packages
+        uses: actions/cache@v5
+        with:
+          path: .lake/packages
+          key: lake-packages-${{ runner.os }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
+          restore-keys: |
+            lake-packages-${{ runner.os }}-
+
+      - name: Cache Lake build
+        uses: actions/cache@v5
+        with:
+          path: .lake/build
+          key: lake-build-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            lake-build-${{ runner.os }}-
+
+      - name: Install toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Install bubblewrap 0.12.0 (pinned, checksum-verified)
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes meson ninja-build libcap-dev
+          bwrap_path=$(bash scripts/ci/install_bwrap.sh "$RUNNER_TEMP/comparator-bwrap")
+          echo "COMPARATOR_BWRAP=$bwrap_path" >> "$GITHUB_ENV"
+
+      - name: Build Challenge and Solution
+        run: lake build Challenge Solution
+
+      - name: Run comparator (sandboxed)
+        run: lake comparator --config comparator.json --paranoid

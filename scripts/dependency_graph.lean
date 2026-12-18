@@ -1,0 +1,84 @@
+import Lean
+
+/-!
+Kernel declaration dependency exporter, used by audit_dependencies.py.
+The driver prepends imports of every requested project module and appends
+a run_cmd invocation. Do not add a module header: Lean 4.35's legacy
+(non-module) import mode retains transitive private proof bodies.
+-/
+
+open Lean Elab Command
+
+namespace DependencyAudit
+
+/-- The module that defines a constant, if it was imported. -/
+private def origin (env : Environment) (n : Name) : Option Name := do
+  let idx ← env.getModuleIdxFor? n
+  env.allImportedModuleNames[idx.toNat]?
+
+/-- Whether a module name belongs to this project (`EvenHoleFreeGraphs.*`). -/
+private def isProject (m : Name) : Bool :=
+  m.toString.startsWith "EvenHoleFreeGraphs."
+
+/-- The kind of a kernel constant, as a string for the audit output. -/
+private def kind : ConstantInfo → String
+  | .axiomInfo _ => "axiom"
+  | .defnInfo _ => "definition"
+  | .thmInfo _ => "theorem"
+  | .opaqueInfo _ => "opaque"
+  | .quotInfo _ => "quotient"
+  | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor"
+  | .recInfo _ => "recursor"
+
+/-- Print one dependency edge, or a `MISSING` line when the target is absent from the kernel environment. -/
+private def emitEdge (env : Environment) (owner target : Name)
+    (relation : String) : CommandElabM Unit := do
+  if (env.checked.get.find? target).isNone then
+    liftIO <| IO.println s!"AUDIT\tMISSING\t{owner}\t{target}"
+  else if (origin env target).any isProject then
+    liftIO <| IO.println s!"AUDIT\tEDGE\t{owner}\t{target}\t{relation}"
+
+/-- Export all local declarations, including private and generated names,
+and distinguish statement, value and structural edges. The local closure
+uses their union. Axiom auditing uses Lean's own collectAxioms, which also
+covers non-project dependencies and is not restricted to the local graph. -/
+def emit (roots : Array Name) : CommandElabM Unit := do
+  let env ← getEnv
+  if env.header.isModule then
+    throwError "Dependency audit must run in non-module import mode"
+  let env := env.setExporting false
+  let kernel := env.checked.get
+  let projectModules := env.allImportedModuleNames.filter isProject
+  for m in projectModules do
+    liftIO <| IO.println s!"AUDIT\tMODULE\t{m}"
+  let declarations := kernel.constants.fold
+    (fun acc n info => if (origin env n).any isProject then acc.push (n,info) else acc)
+    (#[] : Array (Name × ConstantInfo))
+  for (n,info) in declarations do
+    let some m := origin env n | throwError "Missing origin for {n}"
+    liftIO <| IO.println s!"AUDIT\tDECL\t{n}\t{m}\t{kind info}"
+    let types := info.type.getUsedConstantsAsSet
+    let values := match info.value? (allowOpaque := true) with
+      | some v => v.getUsedConstantsAsSet
+      | none => ({} : NameSet)
+    let all := info.getUsedConstantsAsSet
+    for d in types do
+      emitEdge env n d "type"
+    for d in values do
+      emitEdge env n d "value"
+    for d in all do
+      if !types.contains d && !values.contains d then
+        emitEdge env n d "structural"
+  for root in roots do
+    let some info := kernel.find? root | throwError "Audit root not found: {root}"
+    unless (origin env root).any isProject do
+      throwError "Audit root is not project-local: {root}"
+    unless info.hasValue (allowOpaque := true) do
+      throwError "Audit root has no imported proof/value: {root}"
+    liftIO <| IO.println s!"AUDIT\tROOT\t{root}"
+    for ax in ← Lean.collectAxioms root do
+      liftIO <| IO.println s!"AUDIT\tAXIOM\t{root}\t{ax}"
+  liftIO <| IO.println "AUDIT\tDONE"
+
+end DependencyAudit

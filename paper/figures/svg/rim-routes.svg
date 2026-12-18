@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="365" viewBox="0 0 900 365" role="img">
+  <title>Rim routes of even length to a large attachment, with the route avoiding both leaf bases highlighted.</title>
+  <style>
+svg { font-family: "STIX Two Text", "DejaVu Serif", serif; font-size: 16px; color: #243144; }
+text { fill: #243144; }
+.title { font-family: "DejaVu Sans", sans-serif; font-size: 17px; font-weight: 600; }
+.note { font-family: "DejaVu Sans", sans-serif; font-size: 13px; }
+.small { font-size: 13px; }
+.math { font-style: normal; }
+.m { font-family: "STIX Two Text", "DejaVu Serif", serif; font-weight: normal; }
+text.note > tspan.m { font-size: 14px; }
+text.title > tspan.m { font-size: 18px; font-weight: 600; }
+.panel { fill: white; stroke: #d2dbe5; stroke-width: 1.2; }
+.header { fill: #edf2f7; stroke: none; }
+.region { fill: #eaf2fa; stroke: #6589b1; stroke-width: 1.4; }
+.region-dark { fill: #c8dcef; stroke: #476f9f; stroke-width: 1.5; }
+.region-pale { fill: #f4f7fa; stroke: #8e9daf; stroke-width: 1.2; }
+.outline { fill: none; stroke: #8292a5; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.deleted { fill: #f4f4f4; stroke: #a0a6ad; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.edge { fill: none; stroke: #273344; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.focus { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.new { fill: none; stroke: #2369ad; stroke-width: 2.6; stroke-dasharray: 6 4; stroke-linecap: round; }
+.new-focus { fill: none; stroke-dasharray: 9 5; stroke-linecap: round; }
+.faint { fill: none; stroke: #a8b3c0; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.contact { fill: none; stroke: #647a94; stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; }
+.vertex { fill: white; stroke: #273344; stroke-width: 1.5; }
+.active { fill: #d0e3f6; stroke: #2369ad; stroke-width: 1.6; }
+.muted { fill: #e9edf1; stroke: #9da9b6; stroke-width: 1.3; }
+.bar1 { fill: #b2cee9; stroke: #6589b1; stroke-width: 1; }
+.bar2 { fill: #799fcb; stroke: #476f9f; stroke-width: 1; }
+.accent { fill: #2369ad; }
+.forced { fill: none; stroke: #2369ad; stroke-width: 2.6; stroke-dasharray: 11 3 2 3; stroke-linecap: butt; }
+.focus, .new-focus, .highlight { stroke: #2369ad; stroke-width: 4.2; }
+.nonedge { fill: none; stroke: #9aa5b1; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.cross { fill: none; stroke: #273344; stroke-width: 2; stroke-linecap: round; }
+.box { fill: #f4f7fa; stroke: #8e9daf; stroke-width: 1.2; }
+.box-key { fill: #eaf2fa; stroke: #476f9f; stroke-width: 1.5; }
+.box-alt { fill: white; stroke: #8292a5; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.flow { fill: none; stroke: #476f9f; stroke-width: 1.8; }
+.flow-alt { fill: none; stroke: #8292a5; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.arrowhead { fill: #476f9f; stroke: none; }
+.arrowhead-alt { fill: #8292a5; stroke: none; }
+.range { fill: #f1f5f9; stroke: #b6c3d1; stroke-width: 1; stroke-dasharray: 4 3; }
+.alt { fill: none; stroke: #b9cde3; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="900" height="365" fill="white"/>
+  <rect x="12" y="12" width="876" height="341" rx="8" class="panel"/>
+  <rect x="13" y="13" width="874" height="34" rx="7" class="header"/>
+  <text x="26" y="35" text-anchor="start" class="title" id="label-1" xml:space="preserve">Rim routes avoiding the leaf-attachment bases</text>
+  <line x1="409" y1="66" x2="482" y2="115" class="alt"/>
+  <line x1="482" y1="115" x2="550" y2="164" class="alt"/>
+  <line x1="550" y1="164" x2="550" y2="232" class="alt"/>
+  <line x1="550" y1="232" x2="408" y2="237" class="alt"/>
+  <line x1="336" y1="115" x2="482" y2="115" class="edge"/>
+  <line x1="482" y1="115" x2="550" y2="164" class="edge"/>
+  <line x1="550" y1="164" x2="550" y2="232" class="edge"/>
+  <line x1="550" y1="232" x2="478" y2="292" class="edge"/>
+  <line x1="478" y1="292" x2="400" y2="313" class="edge"/>
+  <line x1="400" y1="313" x2="321" y2="292" class="focus"/>
+  <line x1="321" y1="292" x2="260" y2="232" class="focus"/>
+  <line x1="260" y1="232" x2="260" y2="164" class="focus"/>
+  <line x1="260" y1="164" x2="336" y2="115" class="focus"/>
+  <line x1="409" y1="66" x2="336" y2="115" class="focus"/>
+  <line x1="409" y1="66" x2="482" y2="115" class="edge"/>
+  <line x1="408" y1="237" x2="550" y2="232" class="edge"/>
+  <line x1="408" y1="237" x2="478" y2="292" class="edge"/>
+  <line x1="408" y1="237" x2="400" y2="313" class="focus"/>
+  <line x1="676" y1="219" x2="550" y2="232" class="edge"/>
+  <line x1="584" y1="314" x2="478" y2="292" class="edge"/>
+  <circle cx="336" cy="115" r="5" class="vertex"/>
+  <text x="319" y="103" text-anchor="middle" class="math" id="label-2" xml:space="preserve"><tspan font-style="italic">h</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">0</tspan></text>
+  <circle cx="482" cy="115" r="5" class="vertex"/>
+  <text x="499" y="103" text-anchor="middle" class="math" id="label-3" xml:space="preserve"><tspan font-style="italic">h</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">1</tspan></text>
+  <circle cx="550" cy="164" r="5" class="vertex"/>
+  <text x="573" y="160" text-anchor="middle" class="math" id="label-4" xml:space="preserve"><tspan font-style="italic">h</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">2</tspan></text>
+  <circle cx="550" cy="232" r="7" class="active"/>
+  <text x="570" y="251" text-anchor="middle" class="math" id="label-5" xml:space="preserve"><tspan font-style="italic">h</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">3</tspan></text>
+  <circle cx="478" cy="292" r="7" class="active"/>
+  <text x="478" y="315" text-anchor="middle" class="math" id="label-6" xml:space="preserve"><tspan font-style="italic">h</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">4</tspan></text>
+  <circle cx="400" cy="313" r="5" class="vertex"/>
+  <text x="400" y="337" text-anchor="middle" class="math" id="label-7" xml:space="preserve"><tspan font-style="italic">h</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">5</tspan></text>
+  <circle cx="321" cy="292" r="5" class="vertex"/>
+  <text x="309" y="314" text-anchor="middle" class="math" id="label-8" xml:space="preserve"><tspan font-style="italic">h</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">6</tspan></text>
+  <circle cx="260" cy="232" r="5" class="vertex"/>
+  <text x="238" y="240" text-anchor="middle" class="math" id="label-9" xml:space="preserve"><tspan font-style="italic">h</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">7</tspan></text>
+  <circle cx="260" cy="164" r="5" class="vertex"/>
+  <text x="238" y="159" text-anchor="middle" class="math" id="label-10" xml:space="preserve"><tspan font-style="italic">h</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">8</tspan></text>
+  <circle cx="409" cy="66" r="5" class="active"/>
+  <text x="474" y="71" text-anchor="middle" class="math" id="label-11" xml:space="preserve"><tspan font-style="italic">y</tspan><tspan font-style="normal">∈</tspan><tspan font-style="italic">Y</tspan></text>
+  <circle cx="408" cy="237" r="5" class="active"/>
+  <text x="408" y="221" text-anchor="middle" class="math" id="label-12" xml:space="preserve"><tspan font-style="italic">k</tspan><tspan font-style="normal">∈</tspan><tspan font-style="italic">K</tspan><tspan font-style="normal" font-size="75%" baseline-shift="0.4em">+</tspan></text>
+  <circle cx="676" cy="219" r="5" class="active"/>
+  <text x="736" y="224" text-anchor="middle" class="math" id="label-13" xml:space="preserve"><tspan font-style="italic">x</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">0</tspan><tspan font-style="normal">∈</tspan><tspan font-style="italic">X</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">0</tspan></text>
+  <circle cx="584" cy="314" r="5" class="active"/>
+  <text x="644" y="319" text-anchor="middle" class="math" id="label-14" xml:space="preserve"><tspan font-style="italic">x</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">1</tspan><tspan font-style="normal">∈</tspan><tspan font-style="italic">X</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">1</tspan></text>
+  <text x="95" y="150" text-anchor="middle" class="note" id="label-15" xml:space="preserve">Length 6</text>
+  <line x1="65" y1="165" x2="125" y2="165" class="focus"/>
+  <text x="95" y="184" text-anchor="middle" class="note" id="label-16" xml:space="preserve">Avoids both bases</text>
+  <line x1="65" y1="235" x2="125" y2="235" class="alt"/>
+  <text x="95" y="220" text-anchor="middle" class="note" id="label-17" xml:space="preserve">Length 4</text>
+  <text x="95" y="260" text-anchor="middle" class="note" id="label-18" xml:space="preserve">Meets the base <tspan class="m"><tspan font-style="italic">h</tspan><tspan font-style="normal" font-size="75%" baseline-shift="-0.25em">3</tspan></tspan></text>
+</svg>

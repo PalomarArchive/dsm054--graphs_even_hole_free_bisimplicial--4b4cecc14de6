@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img">
+  <title>Lemma 10.3: the second deletion witness centres a claw avoiding e.</title>
+  <style>
+svg { font-family: "STIX Two Text", "DejaVu Serif", serif; font-size: 16px; color: #243144; }
+text { fill: #243144; }
+.title { font-family: "DejaVu Sans", sans-serif; font-size: 17px; font-weight: 600; }
+.note { font-family: "DejaVu Sans", sans-serif; font-size: 13px; }
+.small { font-size: 13px; }
+.math { font-style: normal; }
+.m { font-family: "STIX Two Text", "DejaVu Serif", serif; font-weight: normal; }
+text.note > tspan.m { font-size: 14px; }
+text.title > tspan.m { font-size: 18px; font-weight: 600; }
+.panel { fill: white; stroke: #d2dbe5; stroke-width: 1.2; }
+.header { fill: #edf2f7; stroke: none; }
+.region { fill: #eaf2fa; stroke: #6589b1; stroke-width: 1.4; }
+.region-dark { fill: #c8dcef; stroke: #476f9f; stroke-width: 1.5; }
+.region-pale { fill: #f4f7fa; stroke: #8e9daf; stroke-width: 1.2; }
+.outline { fill: none; stroke: #8292a5; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.deleted { fill: #f4f4f4; stroke: #a0a6ad; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.edge { fill: none; stroke: #273344; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.focus { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.new { fill: none; stroke: #2369ad; stroke-width: 2.6; stroke-dasharray: 6 4; stroke-linecap: round; }
+.new-focus { fill: none; stroke-dasharray: 9 5; stroke-linecap: round; }
+.faint { fill: none; stroke: #a8b3c0; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.contact { fill: none; stroke: #647a94; stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; }
+.vertex { fill: white; stroke: #273344; stroke-width: 1.5; }
+.active { fill: #d0e3f6; stroke: #2369ad; stroke-width: 1.6; }
+.muted { fill: #e9edf1; stroke: #9da9b6; stroke-width: 1.3; }
+.bar1 { fill: #b2cee9; stroke: #6589b1; stroke-width: 1; }
+.bar2 { fill: #799fcb; stroke: #476f9f; stroke-width: 1; }
+.accent { fill: #2369ad; }
+.forced { fill: none; stroke: #2369ad; stroke-width: 2.6; stroke-dasharray: 11 3 2 3; stroke-linecap: butt; }
+.focus, .new-focus, .highlight { stroke: #2369ad; stroke-width: 4.2; }
+.nonedge { fill: none; stroke: #9aa5b1; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.cross { fill: none; stroke: #273344; stroke-width: 2; stroke-linecap: round; }
+.box { fill: #f4f7fa; stroke: #8e9daf; stroke-width: 1.2; }
+.box-key { fill: #eaf2fa; stroke: #476f9f; stroke-width: 1.5; }
+.box-alt { fill: white; stroke: #8292a5; stroke-width: 1.2; stroke-dasharray: 5 4; }
+.flow { fill: none; stroke: #476f9f; stroke-width: 1.8; }
+.flow-alt { fill: none; stroke: #8292a5; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.arrowhead { fill: #476f9f; stroke: none; }
+.arrowhead-alt { fill: #8292a5; stroke: none; }
+.range { fill: #f1f5f9; stroke: #b6c3d1; stroke-width: 1; stroke-dasharray: 4 3; }
+.alt { fill: none; stroke: #b9cde3; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect width="900" height="360" fill="white"/>
+  <rect x="12" y="12" width="876" height="336" rx="8" class="panel"/>
+  <rect x="13" y="13" width="874" height="34" rx="7" class="header"/>
+  <text x="26" y="35" text-anchor="start" class="title" id="label-1" xml:space="preserve">The final claw at <tspan class="m"><tspan font-style="italic">m</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">e</tspan></tspan> avoids <tspan class="m"><tspan font-style="italic">e</tspan></tspan></text>
+  <ellipse cx="455" cy="190" rx="95" ry="62" class="region"/>
+  <text x="455" y="274" text-anchor="middle" class="note" id="label-2" xml:space="preserve"><tspan class="m"><tspan font-style="italic">W</tspan><tspan font-style="normal">=</tspan><tspan font-style="italic">S</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">d</tspan><tspan font-style="normal">∩</tspan><tspan font-style="italic">S</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">e</tspan></tspan>, a clique</text>
+  <line x1="410" y1="210" x2="215" y2="95" class="edge"/>
+  <line x1="410" y1="210" x2="215" y2="195" class="edge"/>
+  <line x1="410" y1="210" x2="215" y2="290" class="edge"/>
+  <line x1="500" y1="160" x2="705" y2="70" class="edge"/>
+  <line x1="500" y1="160" x2="410" y2="210" class="focus"/>
+  <line x1="500" y1="160" x2="705" y2="170" class="focus"/>
+  <line x1="500" y1="160" x2="705" y2="280" class="focus"/>
+  <line x1="410" y1="210" x2="705" y2="170" class="nonedge"/>
+  <line x1="586.9" y1="179.2" x2="598.9" y2="191.2" class="cross"/>
+  <line x1="586.9" y1="191.2" x2="598.9" y2="179.2" class="cross"/>
+  <line x1="410" y1="210" x2="705" y2="280" class="nonedge"/>
+  <line x1="581.0" y1="246.0" x2="593.0" y2="258.0" class="cross"/>
+  <line x1="581.0" y1="258.0" x2="593.0" y2="246.0" class="cross"/>
+  <line x1="705" y1="170" x2="705" y2="280" class="nonedge"/>
+  <line x1="699.0" y1="219.0" x2="711.0" y2="231.0" class="cross"/>
+  <line x1="699.0" y1="231.0" x2="711.0" y2="219.0" class="cross"/>
+  <line x1="215" y1="195" x2="215" y2="290" class="nonedge"/>
+  <line x1="209.0" y1="236.5" x2="221.0" y2="248.5" class="cross"/>
+  <line x1="209.0" y1="248.5" x2="221.0" y2="236.5" class="cross"/>
+  <circle cx="410" cy="210" r="5" class="active"/>
+  <text x="404" y="238" text-anchor="middle" class="math" id="label-3" xml:space="preserve"><tspan font-style="italic">m</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">d</tspan></text>
+  <circle cx="500" cy="160" r="5" class="active"/>
+  <text x="500" y="146" text-anchor="middle" class="math" id="label-4" xml:space="preserve"><tspan font-style="italic">m</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">e</tspan></text>
+  <circle cx="215" cy="95" r="5" class="vertex"/>
+  <text x="199" y="99" text-anchor="middle" class="math" id="label-5" xml:space="preserve"><tspan font-style="italic">d</tspan></text>
+  <circle cx="215" cy="195" r="5" class="vertex"/>
+  <text x="199" y="199" text-anchor="middle" class="math" id="label-6" xml:space="preserve"><tspan font-style="italic">r</tspan></text>
+  <circle cx="215" cy="290" r="5" class="vertex"/>
+  <text x="199" y="294" text-anchor="middle" class="math" id="label-7" xml:space="preserve"><tspan font-style="italic">s</tspan></text>
+  <circle cx="705" cy="70" r="5" class="muted"/>
+  <text x="721" y="74" text-anchor="middle" class="math" id="label-8" xml:space="preserve"><tspan font-style="italic">e</tspan></text>
+  <circle cx="705" cy="170" r="5" class="active"/>
+  <text x="721" y="174" text-anchor="middle" class="math" id="label-9" xml:space="preserve"><tspan font-style="italic">u</tspan></text>
+  <circle cx="705" cy="280" r="5" class="active"/>
+  <text x="721" y="284" text-anchor="middle" class="math" id="label-10" xml:space="preserve"><tspan font-style="italic">v</tspan></text>
+  <text x="110" y="180" text-anchor="middle" class="note" id="label-11" xml:space="preserve"><tspan class="m"><tspan font-style="italic">r</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">s</tspan><tspan font-style="normal">∈</tspan><tspan font-style="italic">Y</tspan><tspan font-style="normal">∪</tspan><tspan font-style="italic">B</tspan></tspan>,</text>
+  <text x="110" y="200" text-anchor="middle" class="note" id="label-12" xml:space="preserve">anticomplete</text>
+  <text x="110" y="220" text-anchor="middle" class="note" id="label-13" xml:space="preserve">to <tspan class="m"><tspan font-style="italic">u</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">v</tspan></tspan></text>
+  <text x="800" y="145" text-anchor="middle" class="note" id="label-14" xml:space="preserve"><tspan class="m"><tspan font-style="italic">u</tspan><tspan font-style="normal">∈</tspan><tspan font-style="italic">X</tspan></tspan></text>
+  <text x="800" y="255" text-anchor="middle" class="note" id="label-15" xml:space="preserve"><tspan class="m"><tspan font-style="italic">v</tspan><tspan font-style="normal">∈</tspan><tspan font-style="italic">X</tspan><tspan font-style="normal">∪</tspan><tspan font-style="italic">A</tspan></tspan></text>
+  <text x="455" y="320" text-anchor="middle" class="note" id="label-16" xml:space="preserve"><tspan class="m"><tspan font-style="italic">m</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">d</tspan></tspan> misses <tspan class="m"><tspan font-style="italic">u</tspan><tspan font-style="normal">,</tspan><tspan font-style="italic">v</tspan></tspan> (else a claw at <tspan class="m"><tspan font-style="italic">m</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">d</tspan></tspan> avoids <tspan class="m"><tspan font-style="italic">d</tspan></tspan>); <tspan class="m"><tspan font-style="italic">m</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">d</tspan><tspan font-style="italic">m</tspan><tspan font-style="italic" font-size="75%" baseline-shift="-0.25em">e</tspan></tspan> holds as <tspan class="m"><tspan font-style="italic">W</tspan></tspan> is a clique.</text>
+</svg>

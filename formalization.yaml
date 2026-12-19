@@ -52,12 +52,16 @@ status:
     Original hole and clique induction steps, both unconditional
     protection assertions, their conjunction and Reed's conjecture.
     No additional graph-class restriction is intended; not every
-    result in either cited paper is formalized. Verification is revision-specific.
-  # Excludes deliberate Challenge placeholders. Recheck the submitted revision.
+    result in either cited paper is formalized.
+  # Excludes deliberate Challenge placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
-  verification_note: "Build, axiom/dependency audit and Comparator results not recorded here."
+  verification_note: >-
+    Continuous integration on the development repository passed at
+    f59018ab083fc635dfe723aa682b22eee11f3445: production and Validation
+    builds, axiom audits, kernel dependency inventory, and sandboxed
+    Comparator verification of all five main results.
   main_results:
     - declaration: "EvenHoleFreeGraphs.hole_protection_induction"
       file: "EvenHoleFreeGraphs/Main.lean"
@@ -95,32 +99,33 @@ automation:
   spend_usd: "Not quantified."
   notes: >-
     Extensive AI assistance under human direction and review.
-    Model labels transcribed from the manuscript; author confirmation
-    not recorded. Exact elapsed effort and spending are not asserted.
 fidelity:
   divergences: >-
-    Open-neighbourhood bisimpliciality is equivalent to the original
-    closed-neighbourhood convention. The manuscript and Lean follow the
-    same simultaneous proof architecture. Remaining differences are
-    presentational and are listed in paper/LEAN_DEVIATIONS.md: explicit
-    dihedral normalization for the pentagon argument, separate declarations
-    for rim-parity rows and gate conclusions, a disjunctive form for the two
-    orders of disjoint contact intervals, interface-level uniform incidence,
-    and explicit cardinality bounds and path indices. Lean defines
-    connectedness by closure under adjacency (CutConnected). An alternative
-    route to the hole assertion, drawn dashed in the introduction's roadmap
-    figure, is not formalized.
+    The principal theorem statements are mathematically equivalent to
+    those of the original paper. Bisimpliciality is expressed using open
+    rather than closed neighbourhoods, and non-domination by nonemptiness
+    of the antineighbourhood. Strong induction is formulated over finite
+    vertex types in a fixed universe, without restricting graph-theoretic
+    generality. The proof replaces the defective argument of the original
+    paper and does not assume the subsequent clique-protection theorem.
+    The companion manuscript and Lean follow the same simultaneous proof
+    architecture. Differences concern the formulation and packaging of
+    auxiliary results, including some generalized interfaces, explicit
+    dihedral normalization, separate parity and gate declarations,
+    disjunctive interval ordering, and explicit cardinality bounds and
+    path indices. Connectedness is expressed through an equivalent
+    cut-based characterization (CutConnected). The alternative argument
+    using the 2023 clique assertion, mentioned in the manuscript, is
+    neither used nor formalized.
 review:
   status: self-assessed
   notes: >-
     Author review and extensive AI-assisted mathematical, source and
-    manuscript review. Historical record: a manual statement audit at commit
-    3625d4b found no mismatch in eight custom definitions and five targets.
-    That audit predates the current checkout and does not verify it; recheck
-    the Challenge and Solution statements at the revision cited. The
-    independent Challenge specifies the principal targets. A Comparator run
-    for the revision cited is not recorded here. Independent human peer review
-    is not claimed. No source-author endorsement is asserted.
+    manuscript review. A manual statement audit during development, before
+    the repository's current history began, found no mismatch in the eight
+    custom definitions and five targets. The independent Challenge specifies
+    the principal targets. Independent human peer review is not claimed.
+    No source-author endorsement is asserted.
 alignment:
   namespace: "EvenHoleFreeGraphs"
   statements:

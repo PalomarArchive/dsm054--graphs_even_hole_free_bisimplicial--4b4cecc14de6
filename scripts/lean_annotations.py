@@ -5,8 +5,7 @@ Declarations carry `Manuscript statement: `label`.` or `Manuscript proof:
 malformed, orphaned or misplaced ones. It reads only the Lean sources, never
 the manuscript, so it works without the paper.
 
-Used by audit_dependencies.py (Boundary roots) and by audit_manuscript.py,
-which matches the labels against the manuscript.
+Used by audit_dependencies.py to select the Boundary roots.
 """
 
 from dataclasses import dataclass

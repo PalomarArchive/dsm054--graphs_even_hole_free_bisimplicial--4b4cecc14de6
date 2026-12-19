@@ -2,8 +2,7 @@
 
 The formal counterexamples in [Sharpness.lean](Sharpness.lean) and
 [Restoration.lean](Restoration.lean) correspond to the numbered examples
-in the companion manuscript. Its [correspondence index](../../paper/LEAN_CORRESPONDENCE.md)
-lives in `paper/`, which code-only snapshots omit.
+in the companion manuscript, which is not included in this snapshot.
 
 [examples.g6](examples.g6) contains one graph per line in
 [McKay's graph6 format](https://users.cecs.anu.edu.au/~bdm/data/formats.txt),

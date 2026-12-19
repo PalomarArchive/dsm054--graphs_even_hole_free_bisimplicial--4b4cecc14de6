@@ -1,10 +1,7 @@
 # Even-hole-free graphs always had bisimplicial vertices
 
-> **Palomar submission:** the Palomar submission is a code-only snapshot
-> and does not include the paper. For technical reasons the `paper/`
-> directory is kept out of that submission. This README is kept unified
-> with the full repository, so paper-related references are retained here
-> and do not describe material present in the snapshot.
+> **Palomar submission:** this is a code-only snapshot. The companion
+> manuscript is on the [main development branch](https://github.com/dsm054/graphs_even_hole_free_bisimplicial/tree/main/paper).
 
 D.S. McNeil — a Lean 4 formalization and companion manuscript proving
 both assertions of Addario-Berry, Chudnovsky, Havet, Reed and Seymour's
@@ -66,8 +63,8 @@ hole assertion at the current order. Strong induction completes the proof.
 - Assembly: derive singleton and empty protection and discharge the
   smaller-order hypothesis by strong induction.
 
-Detailed lemma correspondence is in the generated manuscript index,
-`paper/LEAN_CORRESPONDENCE.md`.
+Detailed lemma correspondence is in the
+[companion manuscript correspondence](https://github.com/dsm054/graphs_even_hole_free_bisimplicial/blob/main/paper/LEAN_CORRESPONDENCE.md).
 
 ## Navigation
 
@@ -77,12 +74,9 @@ The production modules are organized under
 [Edge](EvenHoleFreeGraphs/Edge) and [Induction](EvenHoleFreeGraphs/Induction).
 [Main.lean](EvenHoleFreeGraphs/Main.lean) is the principal entry point.
 
-Manuscript links below point into `paper/`, which code-only snapshots omit.
-
-- [Manuscript guide](paper/README.md)
-- [Generated correspondence](paper/LEAN_CORRESPONDENCE.md)
-- [Known deviations](paper/LEAN_DEVIATIONS.md)
 - [Structured metadata](formalization.yaml)
+- [Manuscript guide](https://github.com/dsm054/graphs_even_hole_free_bisimplicial/blob/main/paper/README.md) (main branch)
+- [Known deviations](https://github.com/dsm054/graphs_even_hole_free_bisimplicial/blob/main/paper/LEAN_DEVIATIONS.md) (main branch)
 
 ## Verification
 
@@ -130,29 +124,14 @@ pass `--lean-command 'lake env /path/to/leancap lean'`. The report records the c
 revision and whether it is clean. `--save-raw FILE` keeps the Lean export for
 replay with `--raw FILE`.
 
-Manuscript correspondence check (needs `paper/`):
-
-```sh
-python3 scripts/audit_manuscript.py --check
-```
-
 ### Python tests
 
 ```sh
 python3 -m pip install -r requirements-dev.txt   # pytest
 python3 -m pytest scripts                        # audit tooling; no Lean needed
-python3 -m pytest paper/figures                  # if paper/ is present
 ```
 
-### Paper
-
-```sh
-bash paper/build.sh
-```
-
-This builds `paper/main.pdf`, including the figure PDFs. It needs `rsvg-convert`
-(Debian/Ubuntu: `librsvg2-bin`) and `latexmk`; Inkscape is optional and enables
-the label layout check. See [paper/README.md](paper/README.md).
+### Scope of verification
 
 The Comparator and kernel audits exercise the production proof, not the
 manuscript. The permitted axioms are propext, Quot.sound and Classical.choice.
@@ -168,7 +147,7 @@ to important strengthenings of the main results and to unjustified
 neighbourhood restoration. It is part of the ordinary Lean library,
 but outside the headline theorem dependency closure. It is distinct from Validation.
 All seven principal Boundary results are linked to numbered manuscript examples
-in the [correspondence index](paper/LEAN_CORRESPONDENCE.md). The default kernel
+in the [correspondence index](https://github.com/dsm054/graphs_even_hole_free_bisimplicial/blob/main/paper/LEAN_CORRESPONDENCE.md). The default kernel
 dependency audit includes manuscript-linked Boundary statements as independent
 roots, without changing the individual principal proof closures.
 
@@ -191,15 +170,14 @@ than replacing them.
 
 ## Release and licensing
 
-This repository holds both Lean and manuscript sources; code-only snapshots omit `paper/`.
-The original material outside `paper/` is licensed under
-[Apache-2.0](LICENSE); the original manuscript and its source bundle
-in `paper/` are licensed under [CC BY 4.0](paper/LICENSE).
-The grants apply to the extent the relevant rights subsist and can
-be licensed by the author. See [LICENSING.md](LICENSING.md) for scope
-and third-party exceptions.
+The original material in this code-only submission is licensed under
+[Apache-2.0](LICENSE), to the extent that the relevant rights subsist
+and can be licensed by the author. Third-party material and dependencies
+retain their applicable licences.
 
-A code-only snapshot excludes the paper.
+The separately licensed companion manuscript is available on the
+[main development branch](https://github.com/dsm054/graphs_even_hole_free_bisimplicial/tree/main/paper)
+and is not part of this submission.
 
 ## AI assistance
 

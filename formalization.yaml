@@ -15,8 +15,8 @@ project:
     reductions, explicit restoration and extremal descent.
   authors: ["D.S. McNeil"]
   responsible_maintainers: ["D.S. McNeil"]
-  # Licence of the Lean development and of the code-only snapshot.
-  # The manuscript in paper/ is separately CC-BY-4.0; see LICENSING.md.
+  # Licence of the Lean development and of this code-only snapshot.
+  # The companion manuscript (main branch, paper/) is separately CC-BY-4.0.
   license: "Apache-2.0"
 classification:
   arxiv: ["math.CO"]

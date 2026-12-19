@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    branches: [main]
+    branches: [submission/palomar]
   pull_request:
   workflow_dispatch:
 
@@ -72,13 +72,10 @@ jobs:
             exit 1
           fi
 
-      # Kernel dependency inventory, then projection onto manuscript
-      # statements and the correspondence check against paper/.
+      # Kernel dependency inventory: declarations and axioms reachable
+      # from each audited root.
       - name: Kernel dependency inventory
         run: python3 -u scripts/audit_dependencies.py --output dependency_audit.json
-
-      - name: Manuscript correspondence check
-        run: python3 -u scripts/audit_manuscript.py --check --dependency-audit dependency_audit.json
 
       - name: Upload audit logs
         if: always()
@@ -139,7 +136,7 @@ jobs:
       - name: Run comparator (sandboxed)
         run: lake comparator --config comparator.json --paranoid
 
-  # Python tooling tests (no Lean) and the figure tests in paper/.
+  # Python tooling tests (no Lean).
   python:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -155,37 +152,3 @@ jobs:
 
       - name: Test audit scripts
         run: python3 -m pytest scripts
-
-      - name: Test figure tools
-        run: python3 -m pytest paper/figures
-
-      # Source-only check: no dependency inventory, so no Lean needed here.
-      - name: Manuscript annotation check
-        run: python3 -u scripts/audit_manuscript.py --check
-
-  # Manuscript PDF: figure SVG/PDF checks, layout check, and LaTeX compile.
-  paper:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install paper toolchain
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes librsvg2-bin latexmk inkscape \
-            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
-            texlive-fonts-recommended texlive-science
-
-      - name: Build manuscript PDF
-        run: bash paper/build.sh
-
-      - name: Upload manuscript PDF
-        uses: actions/upload-artifact@v6
-        with:
-          name: manuscript-pdf
-          path: paper/main.pdf

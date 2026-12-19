@@ -21,7 +21,7 @@ Options:
   --root        Replace the default roots. Repeat for several. LABEL is the
                 report key; DECL may omit the EvenHoleFreeGraphs. prefix.
                 Default: DEFAULT_ROOTS plus one root per Boundary statement
-                annotated in the manuscript.
+                annotated with a manuscript label.
   --lean-command
                 Command prefix; the generated .lean file is appended.
                 Default: "lake env lean". Supply a custom prefix for resource limits.
@@ -45,8 +45,7 @@ names all abort the run.
 Report (JSON): per-root closures and counts with axioms, union and
 outside-union counts, pairwise branch overlap, the full inventory with root
 memberships, local edges, and provenance: checkout_revision (git HEAD),
-checkout_status (porcelain lines), raw_reused. audit_manuscript_dependencies.py
-refuses reports whose provenance is stale, unless it is given --allow-stale.
+checkout_status (porcelain lines), raw_reused.
 
 Exit status: nonzero if Lean fails (its output is printed) or any validation
 check fails.
